@@ -179,7 +179,7 @@ export const groups: Group[] = [
       {
         slug: "plastic-pallets",
         name: "Plastic pallets",
-        photos: [],
+        photos: [photo("plastic-pallet")],
         detail: {
           draft: true,
           summary: "Plastic pallets for storing and moving goods.",
@@ -189,7 +189,7 @@ export const groups: Group[] = [
       {
         slug: "plastic-bins",
         name: "Plastic bins",
-        photos: [photo("p3")],
+        photos: [photo("plastic-bin")],
         detail: {
           draft: true,
           summary: "Bins for keeping small parts sorted on shelves or benches.",

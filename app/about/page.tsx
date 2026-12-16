@@ -29,7 +29,7 @@ export default function Page() {
           <div className={styles.feature}>
             <div>
               <h2>{title}</h2>
-              <p>{text}</p>
+              <p className={i === 0 ? styles.ragged : undefined}>{text}</p>
             </div>
             <div className={`${styles.photo} ${i % 2 ? styles.first : ""}`}>
               <Image src={pictures[i][0]} alt={pictures[i][1]} fill sizes="(max-width: 900px) 100vw, 560px" />

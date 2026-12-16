@@ -1,6 +1,6 @@
 /**
  * Racking: a two-bay, three-level pallet rack. The pallet under the pointer
- * slides out into the aisle and its neighbours follow a little, in turn.
+ * slides out into the aisle and goes back to its place.
  */
 const {
   Cam, facing, fit, open, proj, rings, prism, seg, solid, put, tdone, tset, tval, tween,
@@ -8,9 +8,9 @@ const {
 } = HL;
 
 const W = 52, D = 30, U = 3, BEAM = 4, LEVEL = 34, TALL = 98;
-const BAYS = 2, LEVELS = 3, REST_OUT = 19, NUDGE = 4;
-// Load heights differ so the rest pose is not a regular grid. Indexed [bay][level].
-const LOAD = [[22, 17, 20], [16, 21, 13]];
+const BAYS = 2, LEVELS = 3, REST_OUT = 0, NUDGE = 0;
+// Every load is the same height, so the rack reads as tidy. Indexed [bay][level].
+const LOAD = [[19, 19, 19], [19, 19, 19]];
 const PICK = { bay: 1, level: 1 };
 
 function mount({ stage, svg, read }, value) {
@@ -25,7 +25,7 @@ function mount({ stage, svg, read }, value) {
   const P = proj(C), front = facing(C);
   const root = mk("g", {}, svg);
   const layer = () => mk("g", {}, root);
-  const floorLayer = layer(), backLayer = layer(), loadLayer = layer(), frontLayer = layer(), outLayer = layer();
+  const backLayer = layer(), loadLayer = layer(), frontLayer = layer(), outLayer = layer();
 
   const box = (parent, x0, y0, x1, y1, z0, z1, r = 0.8, b = 0.6) => {
     const [ring, inner] = rings(x0, y0, x1, y1, r, b);
@@ -34,9 +34,6 @@ function mount({ stage, svg, read }, value) {
     return s;
   };
   const line = (parent, a, b, cls = "nf lo") => mk("path", { d: seg(P(...a), P(...b)), class: cls }, parent);
-
-  // the aisle markings on the floor
-  line(floorLayer, [-10, D + 36, 0], [BAYS * W + 10, D + 36, 0], "nf lo dash");
 
   const upright = (parent, x, y) => box(parent, x - U / 2, y - U / 2, x + U / 2, y + U / 2, 0, TALL, 0.6, 0.4);
   const beams = (parent, y) => {
@@ -104,7 +101,7 @@ function mount({ stage, svg, read }, value) {
   const chosen = () => (act >= 0 ? act : pallets.findIndex((p) => p.b === PICK.bay && p.l === PICK.level));
 
   const B = register(stage, (_dt, now) => {
-    let moving = false;
+    let moving = false, restack = false;
     const lit = chosen();
     pallets.forEach((p, i) => {
       const y = tval(p.t, now);
@@ -115,9 +112,11 @@ function mount({ stage, svg, read }, value) {
       paint(p, i === lit);
       // a pallet well into the aisle is nearer than the front frame, so it moves above it
       const out = y > 14;
-      if (out !== p.out) { (out ? outLayer : loadLayer).appendChild(p.g); p.out = out; }
+      if (out !== p.out) { p.out = out; restack = true; }
       if (!tdone(p.t, now)) moving = true;
     });
+    // Re-add every pallet in its first order, so a returning one never covers the boxes above it.
+    if (restack) pallets.forEach((p) => (p.out ? outLayer : loadLayer).appendChild(p.g));
     return moving;
   });
   bag.add(B.unregister);
@@ -153,7 +152,7 @@ function mount({ stage, svg, read }, value) {
 
 hairline({
   name: "racking",
-  means: "A pallet rack: the pallet under the pointer slides into the aisle, and its neighbours follow in turn.",
+  means: "A pallet rack: the pallet under the pointer slides into the aisle and back.",
   rules: [1, 2, 4, 5],
   range: [20, 30, 36],
   tour: [[150, 190], [190, 140], [250, 200], null],

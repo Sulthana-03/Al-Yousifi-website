@@ -25,13 +25,13 @@ body {
 }
 
 /* Everything a size up: header, buttons, forms and text. */
-html { font-size: 112.5%; }
-nav[aria-label="Main"] :is(a, button) { font-size: 1.0625rem; }
-.astryx-button { font-size: 1.0625rem; min-height: 46px; padding-inline: 20px; }
-main form :is(label, input, textarea, button, span, p) { font-size: 1.0625rem; }
+html { font-size: 100%; }
+nav[aria-label="Main"] :is(a, button) { font-size: 1rem; }
+.astryx-button { font-size: 1rem; min-height: 42px; padding-inline: 18px; }
+main form :is(label, input, textarea, button, span, p) { font-size: 1rem; }
 main form input { min-height: 46px; }
 header:has(nav[aria-label="Main"]), nav[aria-label="Main"] { border-color: var(--brand-grey); }
-nav[aria-label="Main"] { border-bottom: 4px solid var(--brand-grey); min-height: 80px; }
+nav[aria-label="Main"] { border-bottom: 4px solid var(--brand-grey); min-height: 72px; }
 
 /* Navigation: a gold line slides under each item; a second one shows how far you have read. */
 nav[aria-label="Main"] :is(a, button):not(.astryx-button) { position: relative; }
@@ -80,5 +80,16 @@ body::after {
 @keyframes progress { to { transform: scaleX(1); } }
 
 /* Roomier form boxes and larger labels. */
-main form input { min-height: 48px; }
-main form label, main form label span { font-size: 1.125rem; }
+main form input { min-height: 44px; }
+main form label, main form label span { font-size: 1rem; }
+
+/* Eight menu items and the quote button stay on one line on smaller laptops and tablets. */
+@media (min-width: 769px) and (max-width: 1150px) {
+  nav[aria-label="Main"] :is(a, button) { font-size: 0.875rem; padding-inline: var(--spacing-2); white-space: nowrap; }
+  nav[aria-label="Main"] img { height: 40px !important; }
+}
+
+/* No room for the quote button here; the hero and footer still offer it. */
+@media (min-width: 769px) and (max-width: 960px) {
+  nav[aria-label="Main"] a[href="/request-a-quote"] { display: none; }
+}

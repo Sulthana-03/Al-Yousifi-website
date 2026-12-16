@@ -4,21 +4,16 @@ import { Button } from "@astryxdesign/core/Button";
 import { ClientStrip } from "../components/home/ClientStrip";
 import { NeedPicker } from "../components/home/NeedPicker";
 import { HairlineFigure } from "../components/figures/HairlineFigure";
+import { allProducts } from "../content/products";
 import { contact, news, process, projects } from "../content/site";
 import h from "./home.module.css";
 
-const families = [
-  { name: "Pallet racking", text: "For palletised goods and dense warehouse storage.", href: "/products/pallet-racking", photo: "/photos/products/p4.jpg" },
-  { name: "Shelving systems", text: "For archives, stores and hand-picked goods.", href: "/products/shelving-systems", photo: "/photos/products/q1.jpg" },
-  { name: "Specialised structures", text: "Cantilever racks, mezzanine and tiered floors.", href: "/products/specialised-structures", photo: "/photos/products/p5.jpg" },
-  { name: "Accessories and handling", text: "Bins, pallets, converters and grating.", href: "/products/accessories", photo: "/photos/products/p3.jpg" },
-];
-
+// Each service has a photo and a line icon.
 const services = [
-  ["Site measurement", "Our crew measures your space, so columns and obstructions are solved early."],
-  ["Computer-aided design", "Engineers lay out a system that fits your budget and can grow later."],
-  ["Supply and installation", "We deliver the system and our crew puts it up."],
-  ["After installation", "We move, correct and extend existing systems."],
+  { name: "Site measurement", text: "Our crew measures your space, so columns and obstructions are solved early.", photo: "site-walk", icon: "M3 8h18v8H3zM7 8v4M11 8v3M15 8v4M19 8v3" },
+  { name: "Computer-aided design", text: "Engineers lay out a system that fits your budget and can grow later.", photo: "drawing-table", icon: "M3 4h18v12H3zM8 20h8M12 16v4M7 12l3-4 3 3 4-4" },
+  { name: "Supply and installation", text: "We deliver the system and our crew puts it up.", photo: "forklift-aisle", icon: "M2 6h11v10H2zM13 10h5l3 3v3h-8M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4M17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4" },
+  { name: "After installation", text: "We move, correct and extend existing systems.", photo: "warehouse-floor", icon: "M14.5 6.5a4 4 0 0 0-5 5L3 18l3 3 6.500-6.500a4 4 0 0 0 5-5L15 12l-3-3z" },
 ];
 
 export default function Home() {
@@ -61,15 +56,14 @@ export default function Home() {
 
       <section className={`${h.section} ${h.dark}`}>
         <h2>Our products</h2>
-        <ul className={h.panels}>
-          {families.map((f) => (
-            <li key={f.name}>
-              <Link href={f.href}>
-                <Image src={f.photo} alt="" fill sizes="(max-width: 900px) 100vw, 50vw" />
-                <span>
-                  <strong>{f.name}</strong>
-                  <em>{f.text}</em>
+        <ul className={h.products}>
+          {allProducts.map((p) => (
+            <li key={p.slug}>
+              <Link href={`/products/${p.group.slug}/${p.slug}`}>
+                <span className={h.productPhoto}>
+                  <Image src={p.photos[0]} alt="" fill sizes="(max-width: 600px) 50vw, (max-width: 1100px) 33vw, 20vw" />
                 </span>
+                <span className={h.productName}>{p.name}</span>
               </Link>
             </li>
           ))}
@@ -81,22 +75,23 @@ export default function Home() {
         <NeedPicker />
       </section>
 
-      <section className={`${h.section} ${h.split}`}>
-        <div className={`${h.shot} ${h.tall} ${h.mono} ${h.reveal}`}>
-          <Image src="/photos/stocked-aisle.jpg" alt="Pallet racks filled with boxed goods" fill sizes="(max-width: 900px) 100vw, 560px" />
-        </div>
-        <div>
-          <h2>One company from drawing to finished racks</h2>
-          <ul className={h.services}>
-            {services.map(([name, text]) => (
-              <li key={name} className={h.reveal}>
-                <h3>{name}</h3>
-                <p>{text}</p>
-              </li>
-            ))}
-          </ul>
-          <Button label="Our services" variant="primary" size="lg" href="/services" />
-        </div>
+      <section className={`${h.section} ${h.offer}`}>
+        <h2>One company from drawing to finished racks</h2>
+        <ul className={h.services}>
+          {services.map((s) => (
+            <li key={s.name} className={h.reveal}>
+              <span className={h.servicePhoto}>
+                <Image src={`/photos/${s.photo}.jpg`} alt="" fill sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 25vw" />
+              </span>
+              <span className={h.serviceIcon}>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d={s.icon} /></svg>
+              </span>
+              <h3>{s.name}</h3>
+              <p>{s.text}</p>
+            </li>
+          ))}
+        </ul>
+        <Button label="Our services" variant="primary" size="lg" href="/services" />
       </section>
 
       <section className={`${h.section} ${h.gold}`}>

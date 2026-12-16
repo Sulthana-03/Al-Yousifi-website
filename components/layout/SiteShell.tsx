@@ -8,10 +8,7 @@ import {
   TopNav,
   TopNavHeading,
   TopNavItem,
-  TopNavMegaMenu,
-  TopNavMegaMenuItem,
 } from "@astryxdesign/core/TopNav";
-import { groups } from "../../content/products";
 import logo from "../../public/brand/logo.png";
 import { SiteFooter } from "./SiteFooter";
 
@@ -37,24 +34,14 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
             <TopNavHeading
               headingHref="/"
               logoLabel="Al-Yousifi home"
-              logo={<Image src={logo} alt="" priority style={{ width: "auto", height: 64 }} />}
+              logo={<Image src={logo} alt="" priority style={{ width: "auto", height: 56 }} />}
             />
           }
           startContent={
             <>
-              <TopNavMegaMenu
-                label="Products"
-                items={groups.map((group) => (
-                  <TopNavMegaMenuItem
-                    key={group.slug}
-                    title={group.name}
-                    description={group.products.map((p) => p.name).join(", ")}
-                    icon={group.photo ? <Image src={group.photo} alt="" width={72} height={72} /> : undefined}
-                    href={`/products/${group.slug}`}
-                  />
-                ))}
-              />
+              <TopNavItem label="Home" href="/" isSelected={path === "/"} />
               <TopNavItem label="About" href="/about" isSelected={path === "/about"} />
+              <TopNavItem label="Products" href="/products" isSelected={path.startsWith("/products")} />
               {links.map(([label, href]) => (
                 <TopNavItem key={href} label={label} href={href} isSelected={path === href} />
               ))}

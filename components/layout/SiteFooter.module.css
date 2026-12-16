@@ -1,5 +1,5 @@
 .footer {
-  font-size: 1.0625rem;
+  font-size: 0.9375rem;
   border-top: 8px solid var(--color-accent);
   background: var(--color-text-primary);
   color: var(--color-background-body);
@@ -20,7 +20,7 @@
 
 .footer h2 {
   margin: 0 0 var(--spacing-3);
-  font-size: 1.25rem;
+  font-size: 1.0625rem;
   color: var(--color-accent);
 }
 
@@ -67,5 +67,5 @@
   color: inherit;
 }
 
-.footer a.logo { display: inline-block; margin-bottom: var(--spacing-4); padding: var(--spacing-3); background: #ffffff; }
+.footer a.logo { display: inline-block; margin-bottom: var(--spacing-4); }
 .logo img { display: block; width: 220px; max-width: 100%; height: auto; }

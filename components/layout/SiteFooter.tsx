@@ -41,7 +41,8 @@ export function SiteFooter() {
         <span>
           Some photos: <a href="https://commons.wikimedia.org/wiki/File:Industrial_Mezzanine_Floor.jpg">Robert Plant</a>,{" "}
           <a href="https://commons.wikimedia.org/wiki/File:Pallet-collars.jpg">Andrey95k</a>,{" "}
-          <a href="https://commons.wikimedia.org/wiki/File:Grip_Strut.jpg">ARLeB</a>, Wikimedia Commons, CC BY-SA.
+          <a href="https://commons.wikimedia.org/wiki/File:Grip_Strut.jpg">ARLeB</a>,{" "}
+          <a href="https://commons.wikimedia.org/wiki/File:Bright_blue_plastic_pallet_overturned_on_the_ground.jpg">Ser Amantio di Nicolao</a>, Wikimedia Commons, CC BY-SA.
         </span>
         <Link href="/privacy">Privacy policy</Link>
       </div>
