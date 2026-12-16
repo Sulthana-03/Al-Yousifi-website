@@ -1,0 +1,67 @@
+{
+  "hosting": {
+    "public": "out",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "cleanUrls": true,
+    "trailingSlash": false,
+    "redirects": [
+      {
+        "source": "/index.html",
+        "destination": "/",
+        "type": 301
+      },
+      {
+        "source": "/about.html",
+        "destination": "/about",
+        "type": 301
+      },
+      {
+        "source": "/Services.html",
+        "destination": "/services",
+        "type": 301
+      },
+      {
+        "source": "/Projects.html",
+        "destination": "/projects",
+        "type": 301
+      },
+      {
+        "source": "/Clients.html",
+        "destination": "/clients",
+        "type": 301
+      },
+      {
+        "source": "/News.html",
+        "destination": "/news",
+        "type": 301
+      },
+      {
+        "source": "/Contact.html",
+        "destination": "/contact",
+        "type": 301
+      },
+      {
+        "source": "/Bolted_Shelving_System.html",
+        "destination": "/products/shelving-systems/bolted-shelving",
+        "type": 301
+      },
+      {
+        "source": "/about/certificates",
+        "destination": "/about#certificates",
+        "type": 301
+      }
+    ]
+  },
+  "emulators": {
+    "hosting": {
+      "port": 5000
+    },
+    "ui": {
+      "enabled": false
+    }
+  }
+}
