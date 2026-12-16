@@ -1,0 +1,22 @@
+import { notFound } from "next/navigation";
+import { PageHead } from "../../../components/PageHead";
+import styles from "../../../components/site.module.css";
+import { news } from "../../../content/site";
+
+export const dynamicParams = false;
+export const generateStaticParams = () => news.map((n) => ({ slug: n.slug }));
+
+export default async function Page({ params }: PageProps<"/news/[slug]">) {
+  const { slug } = await params;
+  const item = news.find((n) => n.slug === slug);
+  if (!item) notFound();
+
+  return (
+    <>
+      <PageHead title={item.title} intro={item.date} trail={[["News", "/news"]]} />
+      <section className={styles.section}>
+        <p>{item.summary}</p>
+      </section>
+    </>
+  );
+}

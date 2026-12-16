@@ -1,0 +1,12 @@
+/* Reserves its space before the drawing mounts, so nothing shifts. */
+.figure {
+  width: min(100%, 500px);
+  aspect-ratio: 5 / 4;
+  margin-inline: auto;
+  --hairline-plate: var(--color-background-body);
+  --hairline-hi: var(--color-accent);
+  --hairline-edge: var(--color-text-secondary);
+  --hairline-mid: var(--color-border-emphasized);
+  --hairline-lo: var(--color-border);
+  --hairline-stroke: 1.2;
+}
