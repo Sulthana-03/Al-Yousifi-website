@@ -31,18 +31,25 @@ export function Motion() {
           seen.unobserve(el);
         }
       },
-      { threshold: 0.15 },
+      // Starts once the element has come well up the screen, not as its edge peeks in.
+      { rootMargin: "0px 0px -15% 0px" },
     );
 
+    const waiting: HTMLElement[] = [];
     document.querySelectorAll<HTMLElement>("[data-anim]").forEach((el) => {
       // What is already above the reader stays as it is.
       if (el.getBoundingClientRect().bottom < 0) return;
       el.dataset.state = "wait";
-      seen.observe(el);
+      waiting.push(el);
     });
-    document.querySelectorAll<HTMLElement>("[data-count]").forEach((el) => seen.observe(el));
+
+    // Nothing moves behind the loading screen.
+    const start = () => [...waiting, ...document.querySelectorAll<HTMLElement>("[data-count]")].forEach((el) => seen.observe(el));
+    if (document.documentElement.dataset.ready) start();
+    else window.addEventListener("site-ready", start, { once: true });
 
     return () => {
+      window.removeEventListener("site-ready", start);
       seen.disconnect();
       frames.forEach(cancelAnimationFrame);
       document.querySelectorAll<HTMLElement>("[data-anim]").forEach((el) => delete el.dataset.state);

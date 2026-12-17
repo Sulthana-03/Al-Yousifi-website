@@ -1,8 +1,8 @@
 import { notFound } from "next/navigation";
-import { PageHead } from "../../../../components/PageHead";
-import { ProductGallery } from "../../../../components/ProductGallery";
-import { QuoteBand } from "../../../../components/QuoteBand";
-import styles from "../../../../components/site.module.css";
+import { PageHead } from "../../../../components/sections/PageHead";
+import { ProductGallery } from "../../../../components/sections/ProductGallery";
+import { QuoteBand } from "../../../../components/sections/QuoteBand";
+import styles from "../../../../components/sections/site.module.css";
 import { allProducts } from "../../../../content/products";
 
 export const dynamicParams = false;

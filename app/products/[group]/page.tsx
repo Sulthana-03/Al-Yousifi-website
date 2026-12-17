@@ -2,9 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { HairlineFigure } from "../../../components/figures/HairlineFigure";
-import { PageHead } from "../../../components/PageHead";
-import { QuoteBand } from "../../../components/QuoteBand";
-import styles from "../../../components/site.module.css";
+import { PageHead } from "../../../components/sections/PageHead";
+import { QuoteBand } from "../../../components/sections/QuoteBand";
+import styles from "../../../components/sections/site.module.css";
 import { groups } from "../../../content/products";
 
 export const dynamicParams = false;

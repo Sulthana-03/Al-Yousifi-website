@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
-import { PageHead } from "../../../components/PageHead";
-import styles from "../../../components/site.module.css";
+import { PageHead } from "../../../components/sections/PageHead";
+import styles from "../../../components/sections/site.module.css";
 import { news } from "../../../content/site";
 
 export const dynamicParams = false;

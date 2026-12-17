@@ -18,7 +18,7 @@ export type Group = {
   products: Product[];
 };
 
-const photo = (name: string) => `/photos/products/${name}.jpg`;
+const photo = (name: string) => `/images/products/${name}.webp`;
 
 export const groups: Group[] = [
   {
@@ -149,7 +149,7 @@ export const groups: Group[] = [
       {
         slug: "multi-tier",
         name: "Two-tier and three-tier racking",
-        photos: ["/photos/shelving-hall.jpg"],
+        photos: ["/images/photos/shelving-hall.webp"],
         detail: {
           draft: true,
           summary: "Racking with walkways at two or three heights, so goods can be picked by hand on each level.",

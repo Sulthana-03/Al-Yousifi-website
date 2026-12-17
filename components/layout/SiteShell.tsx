@@ -9,7 +9,7 @@ import {
   TopNavHeading,
   TopNavItem,
 } from "@astryxdesign/core/TopNav";
-import logo from "../../public/brand/logo.png";
+import logo from "../../public/images/brand/logo.webp";
 import { BackToTop } from "./BackToTop";
 import { HomeOnly } from "./HomeOnly";
 import { SiteFooter } from "./SiteFooter";

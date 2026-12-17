@@ -1,7 +1,7 @@
 import { Suspense } from "react";
-import { EnquiryForm } from "../../components/EnquiryForm";
-import { PageHead } from "../../components/PageHead";
-import styles from "../../components/site.module.css";
+import { EnquiryForm } from "../../components/forms/EnquiryForm";
+import { PageHead } from "../../components/sections/PageHead";
+import styles from "../../components/sections/site.module.css";
 
 export const metadata = { title: "Request a quote | Al-Yousifi Storage Systems" };
 

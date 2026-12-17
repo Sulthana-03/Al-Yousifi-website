@@ -1,17 +1,17 @@
 import Image from "next/image";
 import Link from "next/link";
-import { PageHead } from "../../components/PageHead";
-import styles from "../../components/site.module.css";
+import { PageHead } from "../../components/sections/PageHead";
+import styles from "../../components/sections/site.module.css";
 import { news } from "../../content/site";
 
 export const metadata = { title: "News | Al-Yousifi Storage Systems" };
 
-const newsPhotos = ["/photos/forklift-aisle.jpg", "/photos/stocked-aisle.jpg", "/photos/warehouse-floor.jpg"];
+const newsPhotos = ["/images/photos/forklift-aisle.webp", "/images/photos/stocked-aisle.webp", "/images/photos/warehouse-floor.webp"];
 
 export default function Page() {
   return (
     <>
-      <PageHead photo="/photos/site-walk.jpg" title="News" />
+      <PageHead photo="/images/photos/site-walk.webp" title="News" />
       <section className={styles.section}>
         <ul className={styles.news}>
           {news.map((item, i) => (

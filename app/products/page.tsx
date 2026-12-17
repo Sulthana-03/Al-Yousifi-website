@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { PageHead } from "../../components/PageHead";
-import { QuoteBand } from "../../components/QuoteBand";
-import styles from "../../components/site.module.css";
+import { PageHead } from "../../components/sections/PageHead";
+import { QuoteBand } from "../../components/sections/QuoteBand";
+import styles from "../../components/sections/site.module.css";
 import { groups } from "../../content/products";
 
 export const metadata = { title: "Products | Al-Yousifi Storage Systems" };

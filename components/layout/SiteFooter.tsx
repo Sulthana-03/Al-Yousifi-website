@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import logo from "../../public/brand/logo.png";
+import logo from "../../public/images/brand/logo.webp";
 import { groups } from "../../content/products";
 import { companyLinks, contact } from "../../content/site";
 import styles from "./SiteFooter.module.css";
@@ -16,7 +16,7 @@ function Icon({ path }: { path: string }) {
 export function SiteFooter() {
   return (
     <footer className={styles.footer}>
-      <Image className={styles.backdrop} src="/photos/footer-racking.jpg" alt="" fill sizes="100vw" />
+      <Image className={styles.backdrop} src="/images/photos/footer-racking.webp" alt="" fill sizes="100vw" />
       <div className={styles.panel}>
         <div className={styles.inner}>
           <div>

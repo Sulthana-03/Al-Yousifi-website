@@ -1,8 +1,8 @@
 import Image from "next/image";
-import { Certificates } from "../../components/Certificates";
-import { PageHead } from "../../components/PageHead";
-import { QuoteBand } from "../../components/QuoteBand";
-import styles from "../../components/site.module.css";
+import { Certificates } from "../../components/sections/Certificates";
+import { PageHead } from "../../components/sections/PageHead";
+import { QuoteBand } from "../../components/sections/QuoteBand";
+import styles from "../../components/sections/site.module.css";
 
 export const metadata = { title: "About | Al-Yousifi Storage Systems" };
 
@@ -14,16 +14,16 @@ const blocks = [
 ];
 
 const pictures = [
-  ["/photos/kuwait.jpg", "Kuwait Towers in the evening"],
-  ["/photos/drawing-table.jpg", "Two people going over a floor plan"],
-  ["/photos/warehouse-floor.jpg", "A large warehouse floor with rows of racking"],
-  ["/photos/site-walk.jpg", "Two people walking through a warehouse"],
+  ["/images/photos/kuwait.webp", "Kuwait Towers in the evening"],
+  ["/images/photos/drawing-table.webp", "Two people going over a floor plan"],
+  ["/images/photos/warehouse-floor.webp", "A large warehouse floor with rows of racking"],
+  ["/images/photos/site-walk.webp", "Two people walking through a warehouse"],
 ];
 
 export default function Page() {
   return (
     <>
-      <PageHead photo="/photos/shelf-detail.jpg" title="About us" intro="A Kuwaiti company established in 1984." />
+      <PageHead photo="/images/photos/shelf-detail.webp" title="About us" intro="A Kuwaiti company established in 1984." />
       {blocks.map(([title, text], i) => (
         <section key={title} className={`${styles.section} ${i % 2 ? styles.white : ""}`}>
           <div className={styles.feature}>

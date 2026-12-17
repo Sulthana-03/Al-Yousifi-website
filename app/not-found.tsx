@@ -1,6 +1,6 @@
 import { Button } from "@astryxdesign/core/Button";
-import { PageHead } from "../components/PageHead";
-import styles from "../components/site.module.css";
+import { PageHead } from "../components/sections/PageHead";
+import styles from "../components/sections/site.module.css";
 
 export default function NotFound() {
   return (

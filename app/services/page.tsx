@@ -1,7 +1,7 @@
 import Image from "next/image";
-import { PageHead } from "../../components/PageHead";
-import { QuoteBand } from "../../components/QuoteBand";
-import styles from "../../components/site.module.css";
+import { PageHead } from "../../components/sections/PageHead";
+import { QuoteBand } from "../../components/sections/QuoteBand";
+import styles from "../../components/sections/site.module.css";
 import { process } from "../../content/site";
 
 export const metadata = { title: "Services | Al-Yousifi Storage Systems" };
@@ -15,7 +15,7 @@ const after = [
 export default function Page() {
   return (
     <>
-      <PageHead photo="/photos/forklift-aisle.jpg" title="Services" intro="We plan, design, supply and install storage systems for offices and warehouses." />
+      <PageHead photo="/images/photos/forklift-aisle.webp" title="Services" intro="We plan, design, supply and install storage systems for offices and warehouses." />
       <section className={styles.section}>
         <h2>From first visit to finished racks</h2>
         <ol className={styles.process}>
@@ -41,7 +41,7 @@ export default function Page() {
       <section className={styles.section}>
         <div className={styles.feature}>
           <div className={styles.photo}>
-            <Image src="/photos/drawing-table.jpg" alt="Two people going over a floor plan" fill sizes="(max-width: 900px) 100vw, 560px" />
+            <Image src="/images/photos/drawing-table.webp" alt="Two people going over a floor plan" fill sizes="(max-width: 900px) 100vw, 560px" />
           </div>
           <div>
             <h2>Designed around your building</h2>

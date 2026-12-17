@@ -44,7 +44,7 @@ function Heading({ title, text }: { title: string; text?: string }) {
 const delay = (i: number) => ({ "--i": i }) as React.CSSProperties;
 
 // Stand-ins: there are no photographs of these jobs yet. One for each of the first six projects, in order.
-const projectPhotos = [1, 2, 3, 4, 5, 6].map((n) => `/photos/home/project-${n}.jpg`);
+const projectPhotos = [1, 2, 3, 4, 5, 6].map((n) => `/images/home/project-${n}.webp`);
 
 export default function Home() {
   return (
@@ -52,9 +52,9 @@ export default function Home() {
       <Motion />
       <section className={h.hero}>
         <div className={h.slides}>
-          <Image src="/photos/forklift-aisle.jpg" alt="Yellow forklifts working between tall racks of pallets" fill priority sizes="100vw" />
-          <Image src="/photos/stocked-aisle.jpg" alt="" fill sizes="100vw" />
-          <Image src="/photos/site-walk.jpg" alt="" fill sizes="100vw" />
+          <Image src="/images/photos/forklift-aisle.webp" alt="Yellow forklifts working between tall racks of pallets" fill priority sizes="100vw" />
+          <Image src="/images/photos/stocked-aisle.webp" alt="" fill sizes="100vw" />
+          <Image src="/images/photos/site-walk.webp" alt="" fill sizes="100vw" />
         </div>
         <div className={h.heroText}>
           <h1>
@@ -80,7 +80,7 @@ export default function Home() {
 
       <section className={`${h.section} ${h.split}`}>
         <div className={h.frame} data-anim="left">
-          <Image src="/photos/kuwait.jpg" alt="Kuwait Towers in the evening" fill sizes="(max-width: 900px) 100vw, 560px" />
+          <Image src="/images/photos/kuwait.webp" alt="Kuwait Towers in the evening" fill sizes="(max-width: 900px) 100vw, 560px" />
         </div>
         <div data-anim="right">
           <h2>A Kuwaiti partner for offices and warehouses</h2>
@@ -109,7 +109,7 @@ export default function Home() {
 
       <section className={`${h.section} ${h.split} ${h.flip}`}>
         <div className={h.frame} data-anim="right">
-          <Image src="/photos/drawing-table.jpg" alt="Two people checking a layout drawing" fill sizes="(max-width: 900px) 100vw, 560px" />
+          <Image src="/images/photos/drawing-table.webp" alt="Two people checking a layout drawing" fill sizes="(max-width: 900px) 100vw, 560px" />
         </div>
         <div data-anim="left">
           <h2 className={h.title}>Our services</h2>
@@ -130,7 +130,7 @@ export default function Home() {
       </section>
 
       <section className={`${h.section} ${h.grey}`}>
-        <Image className={h.backdrop} src="/photos/home/process.jpg" alt="" fill sizes="100vw" />
+        <Image className={h.backdrop} src="/images/home/process.webp" alt="" fill sizes="100vw" />
         <Heading title="How a project runs" text="Four steps, from the first talk to finished racks." />
         <ol className={h.steps}>
           {process.map((step, i) => (
@@ -183,7 +183,7 @@ export default function Home() {
                 <ul key={copy} aria-hidden={copy === 1}>
                   {row.map(([file, name]) => (
                     <li key={file}>
-                      <Image src={`/clients/${file}.jpg`} alt={name} width={160} height={96} />
+                      <Image src={`/images/clients/${file}.webp`} alt={name} width={160} height={96} />
                     </li>
                   ))}
                 </ul>
@@ -206,7 +206,7 @@ export default function Home() {
             <li key={item.slug}>
               <Link href={`/news/${item.slug}`}>
                 <span className={h.newsPhoto}>
-                  <Image src={`/photos/home/news-${i + 1}.jpg`} alt="" fill sizes={i === 0 ? "(max-width: 900px) 100vw, 640px" : "200px"} />
+                  <Image src={`/images/home/news-${i + 1}.webp`} alt="" fill sizes={i === 0 ? "(max-width: 900px) 100vw, 640px" : "200px"} />
                 </span>
                 <span className={h.newsText}>
                   <span className={h.date}>{item.label}</span>

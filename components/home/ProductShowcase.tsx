@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { allProducts, groups } from "../../content/products";
 import h from "../../app/home.module.css";
 
@@ -23,6 +23,8 @@ const sample = [1, 0].flatMap((n) => groups.map((g) => allProducts.filter((p) =>
 
 export function ProductShowcase() {
   const [chosen, setChosen] = useState("all");
+  // Fetch every tab's photograph early, so choosing a tab never shows an empty frame.
+  useEffect(() => allProducts.forEach((p) => { new window.Image().src = p.photos[0]; }), []);
   const shown = chosen === "all" ? sample : allProducts.filter((p) => p.group.slug === chosen);
   return (
     <>

@@ -230,16 +230,16 @@
 /* Motion is extra: with reduced motion everything is simply there and still. */
 @media (prefers-reduced-motion: no-preference) {
   /* The hero arrives as the loading screen lifts. */
-  .heroText { animation: enter 700ms 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-  .heroText::before { animation: draw 700ms 800ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-  .heroText > * { animation: enter 700ms 850ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-  .heroText > :nth-child(2) { animation-delay: 970ms; }
-  .heroText > :nth-child(3) { animation-delay: 1090ms; }
+  .heroText { animation: enter 700ms 100ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .heroText::before { animation: draw 700ms 200ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .heroText > * { animation: enter 700ms 250ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .heroText > :nth-child(2) { animation-delay: 370ms; }
+  .heroText > :nth-child(3) { animation-delay: 490ms; }
   /* Three photographs take turns, each drifting closer. */
   .slides img { animation: drift 18s ease-in-out infinite alternate; }
   .slides img:nth-child(2) { animation: second 18s infinite, drift 18s ease-in-out infinite alternate; }
   .slides img:nth-child(3) { animation: third 18s infinite, drift 18s ease-in-out infinite alternate; }
-  .facts { animation: enter 700ms 1200ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .facts { animation: enter 700ms 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
   .products li { animation: enter 500ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
 
 }
@@ -322,8 +322,17 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .heroText > h1 { animation: none; }
-  .line > span { animation: rise 900ms 900ms cubic-bezier(0.16, 1, 0.3, 1) both; }
-  .line + .line > span { animation-delay: 1050ms; }
+  .line > span { animation: rise 900ms 300ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .line + .line > span { animation-delay: 450ms; }
 }
 
 @keyframes rise { from { transform: translateY(110%); } }
+
+/* The hero's entrance waits behind the loading screen (components/layout/PageLoader). */
+@media (scripting: enabled) {
+  :global(html:not([data-ready])) .heroText,
+  :global(html:not([data-ready])) .heroText::before,
+  :global(html:not([data-ready])) .heroText > *,
+  :global(html:not([data-ready])) .line > span,
+  :global(html:not([data-ready])) .facts { animation-play-state: paused; }
+}
