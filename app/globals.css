@@ -183,6 +183,6 @@ nav[aria-label="Main"] :is(a, button) { min-height: 44px; }
 
 /* Phones: the logo is as large as the row allows. The menu icon moves to the page edge to make room for it. */
 @media (max-width: 767px) {
-  nav[aria-label="Main"] img { width: auto !important; height: clamp(32px, calc((100vw - 218px) / 3.11), 44px) !important; flex: none; }
+  nav[aria-label="Main"] img { width: auto !important; height: clamp(32px, calc((100vw - 218px) / 3.11), 52px) !important; flex: none; }
   nav[aria-label="Main"] button[aria-label*="avigation"] { margin-inline-end: -10px; }
 }
