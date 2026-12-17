@@ -174,7 +174,7 @@ nav[aria-label="Main"] :is(a, button) { min-height: 44px; }
 
 /* Phones: the quote button looks 36px tall so the logo leads; the clear border keeps the tap area at 44px. */
 @media (max-width: 767px) {
-  nav[aria-label="Main"] a[href="/request-a-quote"] { border-block: 4px solid transparent; background-clip: padding-box; padding-inline: var(--spacing-3); font-size: 0.8125rem; white-space: nowrap; }
+  nav[aria-label="Main"] a[href="/request-a-quote"] { border-block: 4px solid transparent; border-radius: 18px / 22px; background-clip: padding-box; padding-inline: var(--spacing-3); font-size: 0.8125rem; white-space: nowrap; }
 }
 @media (max-width: 374px) {
   nav[aria-label="Main"] a[href="/request-a-quote"] { padding-inline: var(--spacing-2); }
@@ -183,6 +183,6 @@ nav[aria-label="Main"] :is(a, button) { min-height: 44px; }
 
 /* Phones: the logo is as large as the row allows. The menu icon moves to the page edge to make room for it. */
 @media (max-width: 767px) {
-  nav[aria-label="Main"] img { width: auto !important; height: clamp(32px, calc((100vw - 218px) / 3.11), 40px) !important; flex: none; }
+  nav[aria-label="Main"] img { width: auto !important; height: clamp(32px, calc((100vw - 218px) / 3.11), 44px) !important; flex: none; }
   nav[aria-label="Main"] button[aria-label*="avigation"] { margin-inline-end: -10px; }
 }
