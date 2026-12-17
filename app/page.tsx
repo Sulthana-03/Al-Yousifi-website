@@ -4,23 +4,16 @@ import { Button } from "@astryxdesign/core/Button";
 import { Motion } from "../components/home/Motion";
 import { Arrow, ProductShowcase } from "../components/home/ProductShowcase";
 import { allProducts } from "../content/products";
-import { clients, contact, news, process, projects } from "../content/site";
+import { clients, contact, news, projects } from "../content/site";
 import h from "./home.module.css";
 
-// Each service has a photo and a line icon.
-const services = [
-  { name: "Site measurement", text: "Our crew measures your space, so columns and obstructions are solved early.", photo: "site-walk", icon: "M3 8h18v8H3zM7 8v4M11 8v3M15 8v4M19 8v3" },
-  { name: "Computer-aided design", text: "Engineers lay out a system that fits your budget and can grow later.", photo: "drawing-table", icon: "M3 4h18v12H3zM8 20h8M12 16v4M7 12l3-4 3 3 4-4" },
-  { name: "Supply and installation", text: "We deliver the system and our crew puts it up.", photo: "forklift-aisle", icon: "M2 6h11v10H2zM13 10h5l3 3v3h-8M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4M17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4" },
-  { name: "After installation", text: "We move, correct and extend existing systems.", photo: "warehouse-floor", icon: "M14.5 6.5a4 4 0 0 0-5 5L3 18l3 3 6.500-6.500a4 4 0 0 0 5-5L15 12l-3-3z" },
-];
-
-// One line icon for each of the four project steps, in order.
-const stepIcons = [
-  "M4 5h16v11H9l-5 4zM8 9h8M8 12h5",
-  "M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3",
-  "M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8",
-  "M14.5 6.5a4 4 0 0 0-5 5L3 18l3 3 6.500-6.500a4 4 0 0 0 5-5L15 12l-3-3z",
+// The services, told once, in the order a job runs. One line icon for each.
+const steps = [
+  { name: "Consultation", text: "We look at what you store and the budget you have.", icon: "M4 5h16v11H9l-5 4zM8 9h8M8 12h5" },
+  { name: "Design", text: "We measure your space and draw the system on computer.", icon: "M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3" },
+  { name: "Supply", text: "A range of products is available from stock in Kuwait.", icon: "M2 6h11v10H2zM13 10h5l3 3v3h-8M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4M17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4" },
+  { name: "Installation", text: "Our crew puts the system up.", icon: "M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8" },
+  { name: "After installation", text: "We move, correct and extend existing systems.", icon: "M14.5 6.5a4 4 0 0 0-5 5L3 18l3 3 6.500-6.500a4 4 0 0 0 5-5L15 12l-3-3z" },
 ];
 
 // Counted from the site's own content, so they stay true when it changes.
@@ -28,7 +21,7 @@ const facts = [
   ["1952", "The Al-Yousifi group began"],
   ["1984", "Established in Kuwait"],
   [String(allProducts.length), "Storage products"],
-  [String(services.length), "Services, from survey to after-care"],
+  [String(steps.length), "Steps, from first talk to after-care"],
 ];
 
 function Heading({ title, text }: { title: string; text?: string }) {
@@ -97,62 +90,47 @@ export default function Home() {
         <header className={h.headingRow} data-anim="up">
           <div>
             <h2 className={h.title}>Our products</h2>
-            <p>Choose a family to see what suits your goods.</p>
+            <p>Choose a category to find the right storage for your goods.</p>
           </div>
-          <Link className={h.viewAll} href="/products">
+          <Link className={`${h.viewAll} ${h.viewAllTop}`} href="/products">
             View all {allProducts.length} products
             <Arrow />
           </Link>
         </header>
         <ProductShowcase />
-      </section>
-
-      <section className={`${h.section} ${h.split} ${h.flip}`}>
-        <div className={h.frame} data-anim="right">
-          <Image src="/images/photos/drawing-table.webp" alt="Two people checking a layout drawing" fill sizes="(max-width: 900px) 100vw, 560px" />
-        </div>
-        <div data-anim="left">
-          <h2 className={h.title}>Our services</h2>
-          <p>From drawing to finished racks, one company looks after every stage.</p>
-          <ul className={h.services}>
-            {services.map((s, i) => (
-              <li key={s.name} data-anim="up" style={delay(i % 2)}>
-                <span className={h.serviceIcon}>
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d={s.icon} /></svg>
-                </span>
-                <h3>{s.name}</h3>
-                <p>{s.text}</p>
-              </li>
-            ))}
-          </ul>
-          <Button label="More about our services" variant="primary" size="lg" href="/services" />
-        </div>
+        {/* Phones have the same button under the products instead. */}
+        <Link className={`${h.viewAll} ${h.viewAllBelow}`} href="/products">
+          View all {allProducts.length} products
+          <Arrow />
+        </Link>
       </section>
 
       <section className={`${h.section} ${h.grey}`}>
         <Image className={h.backdrop} src="/images/home/process.webp" alt="" fill sizes="100vw" />
-        <Heading title="How a project runs" text="Four steps, from the first talk to finished racks." />
+        <Heading title="Our services" text="From the first talk to finished racks and after, one company looks after every stage." />
         <ol className={h.steps}>
-          {process.map((step, i) => (
+          {steps.map((step, i) => (
             <li key={step.name} data-anim="up" style={delay(i)}>
               <span className={h.stepIcon}>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d={stepIcons[i]} /></svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d={step.icon} /></svg>
               </span>
-              <span className={h.stepNumber} aria-hidden="true">{i + 1}</span>
-              <h3>{step.name}</h3>
+              <h3>{i + 1}. {step.name}</h3>
               <p>{step.text}</p>
             </li>
           ))}
         </ol>
+        <div className={h.stepsMore}>
+          <Button label="More about our services" variant="primary" size="lg" href="/services" />
+        </div>
       </section>
 
       <section className={`${h.section} ${h.warm}`}>
         <header className={h.headingRow} data-anim="up">
           <div>
             <h2 className={h.title}>Featured projects</h2>
-            <p>Some of the places we have fitted out. Photos are illustrative.</p>
+            <p>Warehouse, retail and archive storage for businesses in Kuwait.</p>
           </div>
-          <Link className={h.viewAll} href="/projects">
+          <Link className={`${h.viewAll} ${h.viewAllTop}`} href="/projects">
             All projects
             <Arrow />
           </Link>
@@ -171,6 +149,10 @@ export default function Home() {
             </li>
           ))}
         </ul>
+        <Link className={`${h.viewAll} ${h.viewAllBelow}`} href="/projects">
+          All projects
+          <Arrow />
+        </Link>
       </section>
 
       <section className={`${h.section} ${h.soft}`}>
@@ -196,7 +178,7 @@ export default function Home() {
       <section className={h.section}>
         <header className={h.headingRow} data-anim="up">
           <h2 className={h.title}>News</h2>
-          <Link className={h.viewAll} href="/news">
+          <Link className={`${h.viewAll} ${h.viewAllTop}`} href="/news">
             All news
             <Arrow />
           </Link>
@@ -218,6 +200,10 @@ export default function Home() {
             </li>
           ))}
         </ul>
+        <Link className={`${h.viewAll} ${h.viewAllBelow}`} href="/news">
+          All news
+          <Arrow />
+        </Link>
       </section>
 
       <section className={`${h.section} ${h.split} ${h.closing}`}>
@@ -227,9 +213,9 @@ export default function Home() {
           <Button label="Request a quote" variant="primary" size="lg" href="/request-a-quote" />
         </div>
         <ul className={h.contacts} data-anim="right">
-          <li><span>Call</span><a href={contact.phoneHref}>{contact.phone}</a></li>
-          <li><span>Email</span><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
-          <li><span>Visit</span><Link href="/contact">{contact.address}</Link></li>
+          <li><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h3l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z" /></svg>Call</span><a href={contact.phoneHref}>{contact.phone}</a></li>
+          <li><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7" /></svg>Email</span><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
+          <li><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.500 7-11a7 7 0 0 0-14 0c0 4.500 7 11 7 11zM12 12.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z" /></svg>Visit</span><Link href="/contact">{contact.address}</Link></li>
         </ul>
       </section>
     </>

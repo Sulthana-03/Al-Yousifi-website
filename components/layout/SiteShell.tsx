@@ -12,7 +12,9 @@ import {
 import logo from "../../public/images/brand/logo.webp";
 import { BackToTop } from "./BackToTop";
 import { HomeOnly } from "./HomeOnly";
+import { LogoToTop } from "./LogoToTop";
 import { SiteFooter } from "./SiteFooter";
+import { SocialLinks } from "./SocialLinks";
 
 const links = [
   ["Services", "/services"],
@@ -47,6 +49,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
               {links.map(([label, href]) => (
                 <TopNavItem key={href} label={label} href={href} isSelected={path === href} />
               ))}
+              <SocialLinks className="in-menu" />
             </>
           }
           endContent={<Button label="Request a quote" variant="primary" href="/request-a-quote" />}
@@ -57,6 +60,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       <SiteFooter />
       <BackToTop />
       <HomeOnly />
+      <LogoToTop />
     </AppShell>
   );
 }

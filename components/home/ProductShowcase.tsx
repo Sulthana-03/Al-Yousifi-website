@@ -24,7 +24,13 @@ const sample = [1, 0].flatMap((n) => groups.map((g) => allProducts.filter((p) =>
 export function ProductShowcase() {
   const [chosen, setChosen] = useState("all");
   // Fetch every tab's photograph early, so choosing a tab never shows an empty frame.
-  useEffect(() => allProducts.forEach((p) => { new window.Image().src = p.photos[0]; }), []);
+  // They wait for the loading screen, so they do not slow the first view.
+  useEffect(() => {
+    const fetchAll = () => allProducts.forEach((p) => { new window.Image().src = p.photos[0]; });
+    if (document.documentElement.dataset.ready) fetchAll();
+    else window.addEventListener("site-ready", fetchAll, { once: true });
+    return () => window.removeEventListener("site-ready", fetchAll);
+  }, []);
   const shown = chosen === "all" ? sample : allProducts.filter((p) => p.group.slug === chosen);
   return (
     <>

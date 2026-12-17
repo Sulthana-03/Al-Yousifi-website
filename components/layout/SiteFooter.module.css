@@ -50,3 +50,8 @@
   .footer { padding: var(--spacing-10) var(--spacing-6) calc(var(--spacing-12) * 1.6); }
   .inner { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Tap targets are at least 44px. */
+.footer nav a { display: flex; align-items: center; min-height: 44px; min-width: 44px; padding-block: 0; }
+.footer address a { min-height: 44px; align-items: center; }
+.pair { row-gap: 0; }

@@ -9,6 +9,14 @@ export const contact = {
   address: "Shuwaikh Industrial Area, near ROC roundabout, Kuwait",
 };
 
+// Paste each page's address into href. While it is empty the icon shows but does not link.
+export const social = [
+  { name: "Facebook", href: "" },
+  { name: "Twitter", href: "" },
+  { name: "Instagram", href: "" },
+  { name: "LinkedIn", href: "" },
+];
+
 export const process = [
   { name: "Consultation", text: "We look at what you store and the budget you have." },
   { name: "Design", text: "We measure the site and draw the system on computer." },

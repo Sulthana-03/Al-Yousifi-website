@@ -28,7 +28,7 @@ body {
 /* Everything a size up: header, buttons, forms and text. */
 html { font-size: 100%; }
 nav[aria-label="Main"] :is(a, button) { font-size: 1rem; }
-.astryx-button { font-size: 1rem; min-height: 42px; padding-inline: 18px; }
+.astryx-button { font-size: 1rem; min-height: 44px; min-width: 44px; padding-inline: 18px; }
 main form :is(label, input, textarea, button, span, p) { font-size: 1rem; }
 main form input { min-height: 46px; }
 header:has(nav[aria-label="Main"]), nav[aria-label="Main"] { border-color: var(--brand-grey); }
@@ -95,9 +95,10 @@ main form label, main form label span { font-size: 1rem; }
   nav[aria-label="Main"] img { height: 40px !important; }
 }
 
-/* No room for the quote button here; the hero and footer still offer it. */
+/* The narrowest of these widths: tighten further so the quote button still fits. */
 @media (min-width: 768px) and (max-width: 960px) {
-  nav[aria-label="Main"] a[href="/request-a-quote"] { display: none; }
+  nav[aria-label="Main"] :is(a, button) { font-size: 0.8125rem; padding-inline: 6px; }
+  nav[aria-label="Main"] img { height: 32px !important; }
 }
 
 /* A smaller logo on phones, so it is never squeezed beside the button and menu. */
@@ -105,16 +106,32 @@ main form label, main form label span { font-size: 1rem; }
   nav[aria-label="Main"] img { height: 44px !important; flex: none; }
 }
 
-/* The narrowest phones have no room for both: the logo keeps its shape, the hero still offers the quote. */
+/* The narrowest phones: a smaller logo and button, so both stay. */
 @media (max-width: 374px) {
-  nav[aria-label="Main"] a[href="/request-a-quote"] { display: none; }
+  nav[aria-label="Main"] img { height: 34px !important; }
+  nav[aria-label="Main"] a[href="/request-a-quote"] { font-size: 0.8125rem; padding-inline: var(--spacing-2); white-space: nowrap; }
 }
+
+/* The phone menu: roomy rows and a gold mark on the current page. */
+.astryx-mobile-nav-drawer img { height: 46px !important; }
+.astryx-mobile-nav-drawer > div:first-child { padding-block: var(--spacing-3); border-bottom: 3px solid var(--brand-gold); }
+.astryx-mobile-nav-drawer nav a { display: flex; align-items: center; justify-content: space-between; min-height: 52px; padding-inline: var(--spacing-4); border-bottom: 1px solid color-mix(in srgb, var(--brand-grey) 30%, #ffffff); border-radius: 0; font-size: 1.0625rem; }
+.astryx-mobile-nav-drawer nav a[aria-current="page"] { background: color-mix(in srgb, var(--brand-gold) 12%, #ffffff); box-shadow: inset 4px 0 0 var(--brand-gold); color: var(--brand-gold); font-weight: 600; }
+
+/* Social pages: white marks in grey circles that turn gold under the pointer. */
+.social-links { display: flex; flex-wrap: wrap; gap: var(--spacing-3); margin: var(--spacing-5) 0 0; padding: 0; list-style: none; }
+.social-links :is(a, span) { display: grid; place-content: center; width: 36px; height: 36px; border-radius: 50%; background: color-mix(in srgb, var(--brand-grey) 65%, #000000); color: #ffffff; transition: background-color 200ms, translate 200ms; }
+.social-links :is(a, span):hover { background: var(--brand-gold); translate: 0 -3px; }
+.social-links svg { width: 16px; height: 16px; fill: currentColor; }
+/* In the menu bar they show only inside the phone menu. */
+.social-links.in-menu { display: none; }
+.astryx-mobile-nav-drawer .social-links.in-menu { display: flex; justify-content: center; margin-top: var(--spacing-6); }
 
 /* Loading screen on the first visit to a page. */
 .loader { display: none; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .loader { position: fixed; inset: 0; z-index: 2000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; background: #ffffff; pointer-events: none; transition: opacity 450ms ease, visibility 450ms; animation: lift 450ms 9s ease forwards; /* in case the script never runs */ }
+  .loader { position: fixed; inset: 0; z-index: 2000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; background: #ffffff; pointer-events: none; transition: opacity 450ms ease, visibility 450ms; animation: lift 450ms 6s ease forwards; /* in case the script never runs */ }
   html[data-ready] .loader { opacity: 0; visibility: hidden; }
   .loader img { width: 220px; height: auto; animation: appear 500ms ease both; }
   .loader::after { content: ""; width: 220px; height: 3px; background: var(--brand-gold); transform-origin: left; animation: fill 2.4s cubic-bezier(0.1, 0.6, 0.2, 1) both; }
@@ -144,4 +161,28 @@ main form label, main form label span { font-size: 1rem; }
 @media (prefers-reduced-motion: no-preference) {
   .astryx-button::before { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.45) 50%, transparent 65%); translate: -110% 0; transition: translate 600ms ease; pointer-events: none; }
   .astryx-button:hover::before { translate: 110% 0; }
+}
+
+/* The header's two ends line up with the page's 1180px content column. */
+/* The logo link has 8px of its own, taken off the left side. */
+nav[aria-label="Main"] { padding-inline: max(var(--spacing-6), (100% - 1180px) / 2); padding-inline-start: calc(max(var(--spacing-6), (100% - 1180px) / 2) - var(--spacing-2)); }
+
+/* Tap targets are at least 44px; the social circles look the same and answer a wider area. */
+nav[aria-label="Main"] :is(a, button) { min-height: 44px; }
+.social-links :is(a, span) { position: relative; }
+.social-links :is(a, span)::after { content: ""; position: absolute; inset: -4px; }
+
+/* Phones: the quote button looks 36px tall so the logo leads; the clear border keeps the tap area at 44px. */
+@media (max-width: 767px) {
+  nav[aria-label="Main"] a[href="/request-a-quote"] { border-block: 4px solid transparent; background-clip: padding-box; padding-inline: var(--spacing-3); font-size: 0.8125rem; white-space: nowrap; }
+}
+@media (max-width: 374px) {
+  nav[aria-label="Main"] a[href="/request-a-quote"] { padding-inline: var(--spacing-2); }
+  nav[aria-label="Main"] img { width: auto !important; height: 30px !important; flex: none; }
+}
+
+/* Phones: the logo is as large as the row allows. The menu icon moves to the page edge to make room for it. */
+@media (max-width: 767px) {
+  nav[aria-label="Main"] img { width: auto !important; height: clamp(32px, calc((100vw - 218px) / 3.11), 40px) !important; flex: none; }
+  nav[aria-label="Main"] button[aria-label*="avigation"] { margin-inline-end: -10px; }
 }

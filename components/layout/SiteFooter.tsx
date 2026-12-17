@@ -3,6 +3,7 @@ import Link from "next/link";
 import logo from "../../public/images/brand/logo.webp";
 import { groups } from "../../content/products";
 import { companyLinks, contact } from "../../content/site";
+import { SocialLinks } from "./SocialLinks";
 import styles from "./SiteFooter.module.css";
 
 function Icon({ path }: { path: string }) {
@@ -25,6 +26,7 @@ export function SiteFooter() {
             </Link>
             <p className={styles.name}>Al-Yousifi General Trading &amp; Contracting Co.</p>
             <p>Part of the Easa Husain Al-Yousifi &amp; Sons group.</p>
+            <SocialLinks />
           </div>
           <nav aria-label="Product groups">
             <h2>Products</h2>

@@ -62,17 +62,12 @@
 .actions > :nth-child(2):is(:hover, :focus-visible),
 .actions > :nth-child(2):is(:hover, :focus-visible) span { color: var(--color-background-surface); }
 
-/* Four facts in a white card resting on the foot of the photograph. */
+/* Four facts set plainly under the photograph, divided by hairlines. */
 .facts {
-  position: relative;
-  z-index: 1;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin: -48px max(var(--spacing-6), (100% - 1180px) / 2) 0;
-  padding: var(--spacing-6) 0;
-  background: var(--color-background-surface);
-  border-bottom: 4px solid var(--color-accent);
-  box-shadow: 0 18px 40px rgb(0 0 0 / 0.1);
+  margin: var(--spacing-8) max(var(--spacing-6), (100% - 1180px) / 2) 0;
+  padding: var(--spacing-4) 0;
 }
 
 .facts div { padding: var(--spacing-1) var(--spacing-4); text-align: center; border-left: 1px solid var(--color-border-emphasized); }
@@ -86,10 +81,6 @@
 .frame { position: relative; aspect-ratio: 4 / 3; margin: 0 var(--spacing-4) var(--spacing-4) 0; }
 .frame::after { content: ""; position: absolute; inset: var(--spacing-4) calc(-1 * var(--spacing-4)) calc(-1 * var(--spacing-4)) var(--spacing-4); z-index: -1; border: 3px solid var(--color-accent); }
 .frame img { object-fit: cover; }
-/* The services photograph sits on the right, so it does not repeat the introduction. */
-@media (min-width: 901px) {
-  .flip > :first-child { order: 2; }
-}
 .split > :first-child { isolation: isolate; }
 
 /* Product families as tabs, then the products. */
@@ -99,6 +90,7 @@
 .section .headingRow p { margin-top: var(--spacing-4); }
 .viewAll { display: flex; align-items: center; gap: var(--spacing-4); padding: var(--spacing-2) var(--spacing-2) var(--spacing-2) var(--spacing-6); border: 1px solid var(--color-border-emphasized); border-radius: 999px; background: var(--color-background-surface); color: var(--color-text-primary); font-weight: 600; transition: border-color 200ms; }
 .viewAll:is(:hover, :focus-visible) { border-color: var(--color-accent); }
+.viewAll.viewAllBelow { display: none; }
 
 .section .tabs { display: flex; flex-wrap: wrap; gap: var(--spacing-2); margin-bottom: var(--spacing-8); }
 .tabs button { padding: var(--spacing-2) var(--spacing-4); border: 1px solid var(--brand-grey); border-radius: 999px; background: var(--color-background-surface); color: var(--color-text-primary); font: inherit; font-size: 0.9375rem; cursor: pointer; transition: background-color 200ms, border-color 200ms; }
@@ -125,24 +117,22 @@
 .products a:hover .arrow svg { rotate: 45deg; }
 
 /* Services: one photograph, four short entries beside it. */
-.section .services { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-6); margin: var(--spacing-6) 0 var(--spacing-8); }
-.serviceIcon { display: grid; place-content: center; width: 48px; height: 48px; margin-bottom: var(--spacing-3); border-radius: 12px; background: var(--color-accent); transition: translate 250ms; }
-.services li:hover .serviceIcon { translate: 0 -4px; }
-.serviceIcon svg { width: 24px; height: 24px; fill: none; stroke: var(--color-background-surface); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.section .services p { margin: 0; font-size: 0.9375rem; line-height: 1.6; }
 
-/* The four steps: white cards on a photograph washed in the logo's grey. */
+/* The steps sit straight on a photograph washed in a deeper shade of the logo's grey, so white text reads. */
 .section.grey { position: relative; isolation: isolate; }
 .backdrop { object-fit: cover; z-index: -2; }
-.grey::before { content: ""; position: absolute; inset: 0; z-index: -1; background: color-mix(in srgb, var(--brand-grey) 84%, transparent); }
+.grey::before { content: ""; position: absolute; inset: 0; z-index: -1; background: color-mix(in srgb, color-mix(in srgb, var(--brand-grey) 58%, #000000) 82%, transparent); }
+.section.grey .heading p { color: var(--color-background-surface); }
 .grey .heading h2::after { background: var(--color-background-surface); }
-.section .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--spacing-6); }
-.steps li { position: relative; padding: var(--spacing-8) var(--spacing-6); border-bottom: 5px solid var(--color-accent); border-radius: 18px; background: var(--color-background-surface); box-shadow: 0 18px 40px rgb(0 0 0 / 0.14); transition: translate 250ms; }
-.steps li:hover { translate: 0 -6px; }
-.stepIcon { display: grid; place-content: center; width: 52px; height: 60px; margin-bottom: var(--spacing-6); background: var(--color-accent); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+.section .steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--spacing-6); }
+.steps li { position: relative; color: var(--color-background-surface); }
+/* A line joins each step to the next. */
+.steps li:not(:last-child)::after { content: ""; position: absolute; top: 28px; left: 64px; right: calc(var(--spacing-4) * -1); height: 4px; border-radius: 2px; background: color-mix(in srgb, var(--brand-gold) 70%, #ffffff); transform-origin: left; }
+.stepsMore { display: flex; margin-top: var(--spacing-10); }
+.stepIcon { display: grid; place-content: center; width: 52px; height: 60px; margin-bottom: var(--spacing-4); background: var(--color-accent); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
 .stepIcon svg { width: 24px; height: 24px; fill: none; stroke: var(--color-background-surface); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.stepNumber { position: absolute; top: var(--spacing-4); right: var(--spacing-6); color: color-mix(in srgb, var(--brand-grey) 45%, transparent); font-family: var(--font-family-heading); font-size: 3.5rem; font-weight: 600; line-height: 1; }
-.section .steps p { margin: 0; font-size: 0.9375rem; }
+.section .steps h3 { margin: 0 0 var(--spacing-2); color: var(--color-background-surface); }
+.section .steps p { margin: 0; color: var(--color-background-surface); font-size: 0.9375rem; line-height: 1.6; }
 
 /* Featured projects: a photograph, then the job and the client in plain type below it. */
 .section .work { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--spacing-10) var(--spacing-6); }
@@ -193,13 +183,18 @@
 .closing :global(.astryx-button),
 .closing :global(.astryx-button) span { color: var(--color-text-primary); }
 .closing :global(.astryx-button) { background-color: var(--color-background-surface); }
-.contacts li { display: flex; flex-direction: column; padding: var(--spacing-4) var(--spacing-6); margin-block: var(--spacing-3); border-radius: 12px; background: var(--color-background-surface); overflow-wrap: anywhere; }
-.contacts span { color: var(--color-text-secondary); font-size: 0.875rem; }
+.contacts li { display: flex; flex-direction: column; padding-block: var(--spacing-4); border-top: 1px solid color-mix(in srgb, var(--color-background-surface) 55%, transparent); color: var(--color-background-surface); overflow-wrap: anywhere; }
+.contacts li:first-child { border-top: 0; }
+.contacts a { color: inherit; }
+.contacts span { font-size: 0.875rem; }
 .contacts a:hover { text-decoration: underline; }
 
+/* Narrower screens: the steps run down the page, the line beside them. */
 @media (max-width: 1100px) {
-  .section .products { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .section .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .section .steps { grid-template-columns: minmax(0, 1fr); max-width: 560px; }
+  .steps li { padding-left: 76px; min-height: 64px; }
+  .stepIcon { position: absolute; top: 0; left: 0; }
+  .steps li:not(:last-child)::after { top: 64px; bottom: calc(var(--spacing-6) * -1 + 4px); left: 24px; right: auto; width: 4px; height: auto; transform-origin: top; }
 }
 
 @media (max-width: 900px) {
@@ -220,11 +215,27 @@
 @media (max-width: 600px) {
   .section .products { grid-template-columns: minmax(0, 1fr); }
   .news li:not(:first-child) .newsPhoto { width: 96px; min-height: 96px; }
-  .news li:not(:first-child) .arrow,
+  .news .arrow,
   .news li:not(:first-child) .summary { display: none; }
-  .section .services,
-  .section .work,
-  .section .steps { grid-template-columns: minmax(0, 1fr); }
+  .section .work { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Phones: filters, products and projects are rows to swipe, each with its button after it. */
+@media (max-width: 600px) {
+  /* The row runs to the screen's edge, so the next filter peeks in; the padding leaves room for the focus ring. */
+  .section .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: -6px calc(var(--spacing-6) * -1) calc(var(--spacing-8) - 6px) -6px; padding: 6px var(--spacing-6) 6px 6px; }
+  .section .tabs li { flex: none; }
+  .section .tabs button { min-height: 44px; font-size: 0.875rem; white-space: nowrap; }
+  .section .products { display: flex; gap: var(--spacing-4); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-right: calc(var(--spacing-6) * -1); padding: 4px var(--spacing-6) 4px 0; }
+  .products li { flex: 0 0 82%; scroll-snap-align: start; }
+  .section .work { display: flex; gap: var(--spacing-4); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-right: calc(var(--spacing-6) * -1); padding-right: var(--spacing-6); }
+  /* Already in place when swiped to, so no entrance. */
+  .section .work li,
+  .section .work li .workPhoto { opacity: 1; animation: none; }
+  .section .work li { flex: 0 0 82%; scroll-snap-align: start; }
+  .headingRow .viewAll.viewAllTop { display: none; }
+  .viewAll.viewAllBelow { display: flex; width: fit-content; margin: var(--spacing-6) auto 0; }
+  .actions { flex-direction: column; align-items: stretch; }
 }
 
 /* Motion is extra: with reduced motion everything is simply there and still. */
@@ -257,25 +268,23 @@
 @keyframes draw { from { transform: scaleX(0); } }
 
 /* Longer paragraphs are justified on wide screens; narrow columns stay ragged. */
-@media (min-width: 901px) {
-  .split:not(.closing) > div > p { text-align: justify; hyphens: auto; }
+/* Justified from tablets up; on phones it opens wide gaps between words. */
+@media (min-width: 601px) {
+  .split:not(.closing) > div > p,
+  .section .heading p,
+  .section .headingRow p { text-align: justify; hyphens: auto; }
 }
 
 /* Soft rounded corners throughout the page. */
 .hero { margin: var(--spacing-3) var(--spacing-3) 0; border-radius: 24px; }
-.facts,
 .drawing,
 .frame img,
 .frame::after,
 .products a,
-.newsPhoto,
-.contacts li { border-radius: 18px; }
-.facts { overflow: hidden; }
+.newsPhoto { border-radius: 18px; }
 .products a { overflow: hidden; }
 
 /* The marks and tiles are all gold; grey belongs to whole sections. */
-.facts { border-bottom: 0; }
-.facts::after { content: ""; position: absolute; inset: auto 0 0; height: 6px; background: var(--color-accent); }
 .tabs button { border-color: var(--brand-grey); }
 
 /* Balance of the two logo colours: grey for titles, figures, icons and frames; gold for buttons and accent lines.
@@ -336,3 +345,32 @@
   :global(html:not([data-ready])) .line > span,
   :global(html:not([data-ready])) .facts { animation-play-state: paused; }
 }
+
+/* Each joining line draws itself towards the next step as that step arrives. */
+@media (prefers-reduced-motion: no-preference) {
+  .steps li[data-state="in"]::after { animation: draw 600ms calc(var(--i, 0) * 180ms + 300ms) ease-out backwards; }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 1100px) {
+  .steps li[data-state="in"]::after { animation-name: draw-down; }
+}
+@keyframes draw-down { from { transform: scaleY(0); } }
+
+/* Tap targets are at least 44px. */
+.viewAll,
+.tabs button { min-height: 44px; }
+.contacts a { display: flex; align-items: center; min-height: 44px; }
+.contacts li { padding-block: var(--spacing-3); }
+
+/* The gold band stays compact: less air around it, each label beside its detail. */
+.section.closing { padding-block: var(--spacing-12); }
+.contacts li { flex-direction: row; align-items: center; gap: var(--spacing-4); padding-block: var(--spacing-2); font-size: 1.125rem; }
+.contacts span { display: flex; flex: none; align-items: center; gap: var(--spacing-3); width: 80px; }
+.contacts svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.contacts a { min-width: 0; }
+@media (max-width: 600px) {
+  .section.closing { padding-block: var(--spacing-10); }
+  .contacts li { flex-direction: column; align-items: flex-start; gap: 0; font-size: 1rem; }
+}
+
+/* The same space above and below each detail, whether it takes one line or two. */
+.contacts a { padding-block: calc((44px - 1lh) / 2); }
