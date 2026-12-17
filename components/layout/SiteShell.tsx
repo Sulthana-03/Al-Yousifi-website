@@ -31,6 +31,8 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
     <AppShell
       height="auto"
       variant="surface"
+      // Below 1024px the menu icon takes the links' place, so the logo keeps its size.
+      mobileNav={{ breakpoint: "lg" }}
       topNav={
         <TopNav
           label="Main"

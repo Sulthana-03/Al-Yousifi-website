@@ -90,19 +90,13 @@ main form input { min-height: 44px; }
 main form label, main form label span { font-size: 1rem; }
 
 /* Eight menu items and the quote button stay on one line on smaller laptops and tablets. */
-@media (min-width: 768px) and (max-width: 1150px) {
+@media (min-width: 1024px) and (max-width: 1150px) {
   nav[aria-label="Main"] :is(a, button) { font-size: 0.875rem; padding-inline: var(--spacing-2); white-space: nowrap; }
   nav[aria-label="Main"] img { height: 40px !important; }
 }
 
-/* The narrowest of these widths: tighten further so the quote button still fits. */
-@media (min-width: 768px) and (max-width: 960px) {
-  nav[aria-label="Main"] :is(a, button) { font-size: 0.8125rem; padding-inline: 6px; }
-  nav[aria-label="Main"] img { height: 32px !important; }
-}
-
-/* A smaller logo on phones, so it is never squeezed beside the button and menu. */
-@media (max-width: 767px) {
+/* A smaller logo on phones and upright tablets, so it is never squeezed beside the button and menu. */
+@media (max-width: 1023px) {
   nav[aria-label="Main"] img { height: 44px !important; flex: none; }
 }
 
@@ -173,7 +167,7 @@ nav[aria-label="Main"] :is(a, button) { min-height: 44px; }
 .social-links :is(a, span)::after { content: ""; position: absolute; inset: -4px; }
 
 /* Phones: the quote button looks 36px tall so the logo leads; the clear border keeps the tap area at 44px. */
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   nav[aria-label="Main"] a[href="/request-a-quote"] { border-block: 4px solid transparent; border-radius: 18px / 22px; background-clip: padding-box; padding-inline: var(--spacing-3); font-size: 0.8125rem; white-space: nowrap; }
 }
 @media (max-width: 374px) {
@@ -182,12 +176,12 @@ nav[aria-label="Main"] :is(a, button) { min-height: 44px; }
 }
 
 /* Phones: the logo is as large as the row allows. The menu icon moves to the page edge to make room for it. */
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   nav[aria-label="Main"] img { width: auto !important; height: clamp(32px, calc((100vw - 218px) / 3.11), 52px) !important; flex: none; }
   nav[aria-label="Main"] button[aria-label*="avigation"] { margin-inline-end: -10px; }
 }
 
 /* Phones: the logo file has a blank left edge; pull it back so the mark lines up with the headings. */
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   nav[aria-label="Main"] img { margin-left: -9px; max-width: none !important; }
 }
