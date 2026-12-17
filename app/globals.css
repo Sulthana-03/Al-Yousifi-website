@@ -186,3 +186,8 @@ nav[aria-label="Main"] :is(a, button) { min-height: 44px; }
   nav[aria-label="Main"] img { width: auto !important; height: clamp(32px, calc((100vw - 218px) / 3.11), 52px) !important; flex: none; }
   nav[aria-label="Main"] button[aria-label*="avigation"] { margin-inline-end: -10px; }
 }
+
+/* Phones: the logo file has a blank left edge; pull it back so the mark lines up with the headings. */
+@media (max-width: 767px) {
+  nav[aria-label="Main"] img { margin-left: -9px; max-width: none !important; }
+}
