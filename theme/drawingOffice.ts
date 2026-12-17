@@ -28,7 +28,7 @@ const tokens: Record<string, string> = {
   "--color-icon-secondary": greyDark,
   "--color-icon-accent": gold,
   "--color-accent": gold,
-  "--color-on-accent": ink,
+  "--color-on-accent": "#ffffff",
   "--color-accent-muted": "#e7e3db",
   "--color-neutral": "#8c919233",
   "--color-overlay-hover": "#8c919226",

@@ -19,7 +19,7 @@ export default function Page() {
               <div className={styles.photo}>
                 <Image src={newsPhotos[i]} alt="" fill sizes="(max-width: 900px) 100vw, 380px" />
               </div>
-              <p className={styles.note}>{item.date}</p>
+              <p className={styles.note}>{item.label}</p>
               <h2><Link href={`/news/${item.slug}`}>{item.title}</Link></h2>
               <p>{item.summary}</p>
             </li>

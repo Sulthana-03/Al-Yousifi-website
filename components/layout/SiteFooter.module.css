@@ -1,71 +1,52 @@
+/* A racking photograph sits faintly behind the whole footer and clears towards the foot. */
 .footer {
+  position: relative;
+  isolation: isolate;
+  padding: var(--spacing-12) max(var(--spacing-6), (100% - 1180px) / 2) var(--spacing-8);
   font-size: 0.9375rem;
-  border-top: 8px solid var(--color-accent);
-  background: var(--color-text-primary);
-  color: var(--color-background-body);
-  padding: var(--spacing-10) max(var(--spacing-6), (100% - 1152px) / 2) var(--spacing-6);
+  color: var(--color-text-primary);
 }
 
-.inner {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
-  gap: var(--spacing-8);
-}
+/* Toned towards the logo colours: the blue reads grey and the orange reads gold. */
+.backdrop { object-fit: cover; object-position: center; z-index: -2; filter: sepia(0.6) saturate(0.6); }
+.footer::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(color-mix(in srgb, color-mix(in srgb, var(--brand-grey) 16%, #ffffff) 95%, transparent) 70%, color-mix(in srgb, color-mix(in srgb, var(--brand-grey) 16%, #ffffff) 72%, transparent)); }
 
-.name {
-  font-family: var(--font-family-heading);
-  font-size: 1.375rem;
-  line-height: 1.25;
-}
+.inner { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 6fr) minmax(0, 6fr) minmax(0, 8fr); gap: var(--spacing-12); }
 
-.footer h2 {
-  margin: 0 0 var(--spacing-3);
-  font-size: 1.0625rem;
-  color: var(--color-accent);
-}
+/* The component reset colours paragraphs for itself; the footer sets its own. */
+.footer p { margin: 0 0 var(--spacing-2); color: var(--color-text-secondary); line-height: 1.6; }
+.footer .name { color: var(--color-text-primary); font-family: var(--font-family-heading); font-size: 1.25rem; line-height: 1.3; }
 
-.footer a,
-.footer address span {
-  display: block;
-  padding-block: var(--spacing-1);
-  color: inherit;
-  overflow-wrap: anywhere;
-}
+.footer h2 { margin: 0 0 var(--spacing-4); color: color-mix(in srgb, var(--brand-grey) 80%, #000000); font-family: var(--font-family-heading); font-size: 1.0625rem; font-weight: 500; }
+.footer h2::after { content: ""; display: block; width: 32px; height: 3px; margin-top: var(--spacing-2); background: var(--color-accent); }
 
-.footer address {
-  font-style: normal;
-}
+.footer nav a { display: block; width: fit-content; padding-block: var(--spacing-2); color: inherit; transition: color 200ms, translate 200ms; }
+.footer nav a:hover { color: var(--color-accent); translate: var(--spacing-1) 0; }
+/* Read down the first column, then the second. */
+.pair { display: grid; grid-auto-flow: column; grid-template-rows: repeat(5, auto); grid-auto-columns: minmax(0, 1fr); column-gap: var(--spacing-4); }
 
-.footer a:hover {
-  text-decoration: underline;
-}
+.footer address { font-style: normal; }
+.footer address a,
+.footer address span { display: flex; align-items: flex-start; gap: var(--spacing-3); padding-block: var(--spacing-2); color: inherit; overflow-wrap: anywhere; }
+.footer address a:hover { color: var(--color-accent); }
+.footer address svg { flex: none; width: 18px; height: 18px; margin-top: 2px; fill: none; stroke: var(--color-accent); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 
-.footer a:focus-visible {
-  outline: 2px solid var(--color-accent);
-}
+.footer a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
 
-.base a {
-  display: inline;
-  padding: 0;
-  text-decoration: underline;
-}
-
-.base {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: var(--spacing-4);
-  margin-top: var(--spacing-8);
-  padding-top: var(--spacing-4);
-  border-top: 1px solid var(--color-text-secondary);
-  font-size: 1rem;
-}
-
-/* The component reset colours paragraphs for light surfaces. */
-.footer p {
-  margin: 0 0 var(--spacing-2);
-  color: inherit;
-}
+.base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--spacing-3); margin-top: var(--spacing-8); padding-top: var(--spacing-4); border-top: 1px solid var(--color-border-emphasized); font-size: 0.875rem; }
+.base a { color: inherit; text-decoration: underline; }
+.toTop { position: fixed; right: var(--spacing-6); bottom: var(--spacing-6); z-index: 40; display: inline-flex; }
+.toTop button { border: 2px solid var(--color-background-surface); border-radius: 999px; }
 
 .footer a.logo { display: inline-block; margin-bottom: var(--spacing-4); }
-.logo img { display: block; width: 220px; max-width: 100%; height: auto; }
+/* The logo file has a blank left edge; pull it back so it lines up with the name below. */
+.logo img { display: block; width: 210px; max-width: 100%; height: auto; margin-left: -13px; }
+
+@media (max-width: 1000px) {
+  .inner { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-10) var(--spacing-8); }
+}
+
+@media (max-width: 600px) {
+  .footer { padding: var(--spacing-10) var(--spacing-6) calc(var(--spacing-12) * 1.6); }
+  .inner { grid-template-columns: minmax(0, 1fr); }
+}

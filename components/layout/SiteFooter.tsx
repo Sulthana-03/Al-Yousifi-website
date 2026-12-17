@@ -5,46 +5,64 @@ import { groups } from "../../content/products";
 import { companyLinks, contact } from "../../content/site";
 import styles from "./SiteFooter.module.css";
 
+function Icon({ path }: { path: string }) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d={path} />
+    </svg>
+  );
+}
+
 export function SiteFooter() {
   return (
     <footer className={styles.footer}>
-      <div className={styles.inner}>
-        <div>
-          <Link href="/" className={styles.logo}>
-            <Image src={logo} alt="Al-Yousifi home" />
-          </Link>
-          <p className={styles.name}>Al-Yousifi General Trading &amp; Contracting Co.</p>
-          <p>Part of the Easa Husain Al-Yousifi &amp; Sons group.</p>
+      <Image className={styles.backdrop} src="/photos/footer-racking.jpg" alt="" fill sizes="100vw" />
+      <div className={styles.panel}>
+        <div className={styles.inner}>
+          <div>
+            <Link href="/" className={styles.logo}>
+              <Image src={logo} alt="Al-Yousifi home" />
+            </Link>
+            <p className={styles.name}>Al-Yousifi General Trading &amp; Contracting Co.</p>
+            <p>Part of the Easa Husain Al-Yousifi &amp; Sons group.</p>
+          </div>
+          <nav aria-label="Product groups">
+            <h2>Products</h2>
+            {groups.map((group) => (
+              <Link key={group.slug} href={`/products/${group.slug}`}>{group.name}</Link>
+            ))}
+          </nav>
+          <nav aria-label="Company">
+            <h2>Company</h2>
+            <div className={styles.pair}>
+              {companyLinks.map(([label, href]) => (
+                <Link key={href} href={href}>{label}</Link>
+              ))}
+            </div>
+          </nav>
+          <address>
+            <h2>Contact</h2>
+            <a href={contact.phoneHref}>
+              <Icon path="M6 3h3l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z" />
+              {contact.phone}
+            </a>
+            <span>
+              <Icon path="M7 8V3h10v5M5 8h14a2 2 0 0 1 2 2v7h-4M7 17H3v-7a2 2 0 0 1 2-2M7 14h10v7H7z" />
+              Fax {contact.fax}
+            </span>
+            <a href={`mailto:${contact.email}`}>
+              <Icon path="M3 6h18v12H3zM3 7l9 7 9-7" />
+              {contact.email}
+            </a>
+            <span>
+              <Icon path="M12 21s7-6.500 7-11a7 7 0 0 0-14 0c0 4.500 7 11 7 11zM12 12.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z" />
+              {contact.address}
+            </span>
+          </address>
         </div>
-        <nav aria-label="Product groups">
-          <h2>Products</h2>
-          {groups.map((group) => (
-            <Link key={group.slug} href={`/products/${group.slug}`}>{group.name}</Link>
-          ))}
-        </nav>
-        <nav aria-label="Company">
-          <h2>Company</h2>
-          {companyLinks.map(([label, href]) => (
-            <Link key={href} href={href}>{label}</Link>
-          ))}
-        </nav>
-        <address>
-          <h2>Contact</h2>
-          <a href={contact.phoneHref}>{contact.phone}</a>
-          <span>Fax {contact.fax}</span>
-          <a href={`mailto:${contact.email}`}>{contact.email}</a>
-          <span>{contact.address}</span>
-        </address>
-      </div>
-      <div className={styles.base}>
-        <span>© 2026 Al-Yousifi General Trading &amp; Contracting Co.</span>
-        <span>
-          Some photos: <a href="https://commons.wikimedia.org/wiki/File:Industrial_Mezzanine_Floor.jpg">Robert Plant</a>,{" "}
-          <a href="https://commons.wikimedia.org/wiki/File:Pallet-collars.jpg">Andrey95k</a>,{" "}
-          <a href="https://commons.wikimedia.org/wiki/File:Grip_Strut.jpg">ARLeB</a>,{" "}
-          <a href="https://commons.wikimedia.org/wiki/File:Bright_blue_plastic_pallet_overturned_on_the_ground.jpg">Ser Amantio di Nicolao</a>, Wikimedia Commons, CC BY-SA.
-        </span>
-        <Link href="/privacy">Privacy policy</Link>
+        <div className={styles.base}>
+          <span>© 2026 Al-Yousifi General Trading &amp; Contracting Co.</span>
+        </div>
       </div>
     </footer>
   );

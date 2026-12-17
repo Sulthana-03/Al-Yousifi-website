@@ -1,11 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@astryxdesign/core/Button";
-import { ClientStrip } from "../components/home/ClientStrip";
-import { NeedPicker } from "../components/home/NeedPicker";
-import { HairlineFigure } from "../components/figures/HairlineFigure";
+import { Motion } from "../components/home/Motion";
+import { Arrow, ProductShowcase } from "../components/home/ProductShowcase";
 import { allProducts } from "../content/products";
-import { contact, news, process, projects } from "../content/site";
+import { clients, contact, news, process, projects } from "../content/site";
 import h from "./home.module.css";
 
 // Each service has a photo and a line icon.
@@ -16,89 +15,130 @@ const services = [
   { name: "After installation", text: "We move, correct and extend existing systems.", photo: "warehouse-floor", icon: "M14.5 6.5a4 4 0 0 0-5 5L3 18l3 3 6.500-6.500a4 4 0 0 0 5-5L15 12l-3-3z" },
 ];
 
+// One line icon for each of the four project steps, in order.
+const stepIcons = [
+  "M4 5h16v11H9l-5 4zM8 9h8M8 12h5",
+  "M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3",
+  "M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8",
+  "M14.5 6.5a4 4 0 0 0-5 5L3 18l3 3 6.500-6.500a4 4 0 0 0 5-5L15 12l-3-3z",
+];
+
+// Counted from the site's own content, so they stay true when it changes.
+const facts = [
+  ["1952", "The Al-Yousifi group began"],
+  ["1984", "Established in Kuwait"],
+  [String(allProducts.length), "Storage products"],
+  [String(services.length), "Services, from survey to after-care"],
+];
+
+function Heading({ title, text }: { title: string; text?: string }) {
+  return (
+    <header className={h.heading} data-anim="up">
+      <h2>{title}</h2>
+      {text && <p>{text}</p>}
+    </header>
+  );
+}
+
+// Each item in a row starts a moment after the one before.
+const delay = (i: number) => ({ "--i": i }) as React.CSSProperties;
+
+// Stand-ins: there are no photographs of these jobs yet. One for each of the first six projects, in order.
+const projectPhotos = [1, 2, 3, 4, 5, 6].map((n) => `/photos/home/project-${n}.jpg`);
+
 export default function Home() {
   return (
     <>
+      <Motion />
       <section className={h.hero}>
+        <div className={h.slides}>
+          <Image src="/photos/forklift-aisle.jpg" alt="Yellow forklifts working between tall racks of pallets" fill priority sizes="100vw" />
+          <Image src="/photos/stocked-aisle.jpg" alt="" fill sizes="100vw" />
+          <Image src="/photos/site-walk.jpg" alt="" fill sizes="100vw" />
+        </div>
         <div className={h.heroText}>
-          <h1>Storage, planned to the metre</h1>
+          <h1>
+            <span className={h.line}><span>Storage, planned</span></span>{" "}
+            <span className={h.line}><span>to the metre</span></span>
+          </h1>
           <p>Racking and shelving, designed, supplied and installed in Kuwait.</p>
           <div className={h.actions}>
             <Button label="Request a quote" variant="primary" size="lg" href="/request-a-quote" />
             <Button label="Explore products" size="lg" href="/products" />
           </div>
         </div>
-        <div className={h.heroArt}>
-          <div className={h.heroPhoto}>
-            <Image src="/photos/warehouse-aisle.jpg" alt="A high warehouse aisle with a forklift between tall racks" fill priority sizes="(max-width: 900px) 100vw, 60vw" />
-          </div>
-          <div className={h.heroFigure}>
-            <HairlineFigure name="racking" />
-          </div>
-        </div>
       </section>
 
-      <section className={`${h.section} ${h.intro}`}>
-        <div className={h.reveal}>
+      <dl className={h.facts}>
+        {facts.map(([value, label]) => (
+          <div key={label}>
+            <dt data-count={value}>{value}</dt>
+            <dd>{label}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <section className={`${h.section} ${h.split}`}>
+        <div className={h.frame} data-anim="left">
+          <Image src="/photos/kuwait.jpg" alt="Kuwait Towers in the evening" fill sizes="(max-width: 900px) 100vw, 560px" />
+        </div>
+        <div data-anim="right">
           <h2>A Kuwaiti partner for offices and warehouses</h2>
-          <p className={h.lead}>
-            Al-Yousifi General Trading &amp; Contracting plans, supplies and installs storage, as part of the
-            Easa Husain Al-Yousifi &amp; Sons group. From a single archive room to a full warehouse, we look at
-            what you store and draw a system for your building.
+          <p>
+            Adel Easa Al-Yousifi established the company to meet a need for a high-quality supplier. As part of the
+            Easa Husain Al-Yousifi &amp; Sons group, we plan, supply and install storage, from a single archive room
+            to a full warehouse.
           </p>
           <Button label="About the company" variant="primary" size="lg" href="/about" />
         </div>
-        <dl className={`${h.years} ${h.reveal}`}>
-          <div><dt>1984</dt><dd>Company established in Kuwait</dd></div>
-          <div><dt>1952</dt><dd>The Al-Yousifi group began</dd></div>
-        </dl>
       </section>
 
-      <section className={`${h.section} ${h.dark}`}>
-        <h2>Our products</h2>
-        <ul className={h.products}>
-          {allProducts.map((p) => (
-            <li key={p.slug}>
-              <Link href={`/products/${p.group.slug}/${p.slug}`}>
-                <span className={h.productPhoto}>
-                  <Image src={p.photos[0]} alt="" fill sizes="(max-width: 600px) 50vw, (max-width: 1100px) 33vw, 20vw" />
+      <section className={`${h.section} ${h.soft}`}>
+        <header className={h.headingRow} data-anim="up">
+          <div>
+            <h2 className={h.title}>Our products</h2>
+            <p>Choose a family to see what suits your goods.</p>
+          </div>
+          <Link className={h.viewAll} href="/products">
+            View all {allProducts.length} products
+            <Arrow />
+          </Link>
+        </header>
+        <ProductShowcase />
+      </section>
+
+      <section className={`${h.section} ${h.split} ${h.flip}`}>
+        <div className={h.frame} data-anim="right">
+          <Image src="/photos/drawing-table.jpg" alt="Two people checking a layout drawing" fill sizes="(max-width: 900px) 100vw, 560px" />
+        </div>
+        <div data-anim="left">
+          <h2 className={h.title}>Our services</h2>
+          <p>From drawing to finished racks, one company looks after every stage.</p>
+          <ul className={h.services}>
+            {services.map((s, i) => (
+              <li key={s.name} data-anim="up" style={delay(i % 2)}>
+                <span className={h.serviceIcon}>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d={s.icon} /></svg>
                 </span>
-                <span className={h.productName}>{p.name}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+                <h3>{s.name}</h3>
+                <p>{s.text}</p>
+              </li>
+            ))}
+          </ul>
+          <Button label="More about our services" variant="primary" size="lg" href="/services" />
+        </div>
       </section>
 
-      <section className={`${h.section} ${h.tint}`}>
-        <h2>What do you need to store?</h2>
-        <NeedPicker />
-      </section>
-
-      <section className={`${h.section} ${h.offer}`}>
-        <h2>One company from drawing to finished racks</h2>
-        <ul className={h.services}>
-          {services.map((s) => (
-            <li key={s.name} className={h.reveal}>
-              <span className={h.servicePhoto}>
-                <Image src={`/photos/${s.photo}.jpg`} alt="" fill sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 25vw" />
+      <section className={`${h.section} ${h.grey}`}>
+        <Image className={h.backdrop} src="/photos/home/process.jpg" alt="" fill sizes="100vw" />
+        <Heading title="How a project runs" text="Four steps, from the first talk to finished racks." />
+        <ol className={h.steps}>
+          {process.map((step, i) => (
+            <li key={step.name} data-anim="up" style={delay(i)}>
+              <span className={h.stepIcon}>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d={stepIcons[i]} /></svg>
               </span>
-              <span className={h.serviceIcon}>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d={s.icon} /></svg>
-              </span>
-              <h3>{s.name}</h3>
-              <p>{s.text}</p>
-            </li>
-          ))}
-        </ul>
-        <Button label="Our services" variant="primary" size="lg" href="/services" />
-      </section>
-
-      <section className={`${h.section} ${h.gold}`}>
-        <h2>How a project runs</h2>
-        <ol className={h.timeline}>
-          {process.map((step) => (
-            <li key={step.name} className={h.reveal}>
+              <span className={h.stepNumber} aria-hidden="true">{i + 1}</span>
               <h3>{step.name}</h3>
               <p>{step.text}</p>
             </li>
@@ -106,78 +146,91 @@ export default function Home() {
         </ol>
       </section>
 
-      <section className={`${h.section} ${h.dark}`}>
-        <div className={h.head}>
-          <h2>Selected projects</h2>
-          <Button label="All projects" variant="primary" size="lg" href="/projects" />
-        </div>
-        <div className={h.work}>
-          <ul className={h.projects}>
-            {projects.slice(0, 6).map((p) => (
-              <li key={p.client + p.work}>
+      <section className={`${h.section} ${h.warm}`}>
+        <header className={h.headingRow} data-anim="up">
+          <div>
+            <h2 className={h.title}>Featured projects</h2>
+            <p>Some of the places we have fitted out. Photos are illustrative.</p>
+          </div>
+          <Link className={h.viewAll} href="/projects">
+            All projects
+            <Arrow />
+          </Link>
+        </header>
+        <ul className={h.work}>
+          {projects.slice(0, projectPhotos.length).map((p, i) => (
+            <li key={p.client + p.work} data-anim="up" style={delay(i % 3)}>
+              <Link href="/projects">
+                <span className={h.workPhoto}>
+                  <Image src={projectPhotos[i]} alt="" fill sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 390px" />
+                  <span className={h.workLabel} aria-hidden="true">View project</span>
+                </span>
                 <h3>{p.work}</h3>
                 <p>{p.client}</p>
-              </li>
-            ))}
-          </ul>
-          <div className={`${h.shot} ${h.fill} ${h.reveal}`}>
-            <Image src="/photos/shelving-hall.jpg" alt="Long rows of shelving" fill sizes="(max-width: 900px) 100vw, 560px" />
-          </div>
-        </div>
-      </section>
-
-      <section className={h.section}>
-        <h2>Organisations we have served</h2>
-        <ClientStrip />
-      </section>
-
-      <section className={`${h.section} ${h.split} ${h.tint}`}>
-        <div className={h.reveal}>
-          <h2>Built in Kuwait since 1984</h2>
-          <p className={h.lead}>
-            Adel Easa Al-Yousifi established the company to meet a need for a high-quality supplier. The wider
-            group traces back to 1952.
-          </p>
-          <p>
-            We aim to keep the highest standards of ethics and professionalism, and to create value for everyone
-            involved.
-          </p>
-        </div>
-        <div className={`${h.shot} ${h.mono} ${h.reveal}`}>
-          <Image src="/photos/kuwait.jpg" alt="Kuwait Towers in the evening" fill sizes="(max-width: 900px) 100vw, 560px" />
-        </div>
-      </section>
-
-      <section className={h.section}>
-        <h2>News</h2>
-        <ul className={h.news}>
-          {news.map((item, i) => (
-            <li key={item.slug} className={h.reveal}>
-              <div className={`${h.shot} ${h.mono}`}>
-                <Image src={["/photos/forklift-aisle.jpg", "/photos/warehouse-floor.jpg", "/photos/site-walk.jpg"][i]} alt="" fill sizes="(max-width: 900px) 100vw, 380px" />
-              </div>
-              <p className={h.date}>{item.date}</p>
-              <h3><Link href={`/news/${item.slug}`}>{item.title}</Link></h3>
-              <p>{item.summary}</p>
+              </Link>
             </li>
           ))}
         </ul>
       </section>
 
-      <section className={`${h.section} ${h.closing}`}>
-        <Image src="/photos/racking-run.jpg" alt="" fill sizes="100vw" />
-        <div className={h.split}>
-          <div>
-            <h2>Tell us about your space</h2>
-            <p className={h.lead}>Send us the size and what you store, and we will come back with a proposal.</p>
-            <Button label="Request a quote" variant="primary" size="lg" href="/request-a-quote" />
-          </div>
-          <ul className={h.contacts}>
-            <li><span>Call</span><a href={contact.phoneHref}>{contact.phone}</a></li>
-            <li><span>Email</span><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
-            <li><span>Visit</span><Link href="/contact">{contact.address}</Link></li>
-          </ul>
+      <section className={`${h.section} ${h.soft}`}>
+        <Heading title="Organisations we have served" />
+        {/* Two rows that drift opposite ways. Each row is written twice so the loop has no seam. */}
+        <div className={h.logos} data-anim="up">
+          {[clients.slice(0, 16), clients.slice(16)].map((row, r) => (
+            <div key={r} className={h.logoRow}>
+              {[0, 1].map((copy) => (
+                <ul key={copy} aria-hidden={copy === 1}>
+                  {row.map(([file, name]) => (
+                    <li key={file}>
+                      <Image src={`/clients/${file}.jpg`} alt={name} width={160} height={96} />
+                    </li>
+                  ))}
+                </ul>
+              ))}
+            </div>
+          ))}
         </div>
+      </section>
+
+      <section className={h.section}>
+        <header className={h.headingRow} data-anim="up">
+          <h2 className={h.title}>News</h2>
+          <Link className={h.viewAll} href="/news">
+            All news
+            <Arrow />
+          </Link>
+        </header>
+        <ul className={h.news} data-anim="up">
+          {news.map((item, i) => (
+            <li key={item.slug}>
+              <Link href={`/news/${item.slug}`}>
+                <span className={h.newsPhoto}>
+                  <Image src={`/photos/home/news-${i + 1}.jpg`} alt="" fill sizes={i === 0 ? "(max-width: 900px) 100vw, 640px" : "200px"} />
+                </span>
+                <span className={h.newsText}>
+                  <span className={h.date}>{item.label}</span>
+                  <h3>{item.title}</h3>
+                  <span className={h.summary}>{item.summary}</span>
+                </span>
+                <Arrow />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className={`${h.section} ${h.split} ${h.closing}`}>
+        <div>
+          <h2 className={h.title}>Tell us about your space</h2>
+          <p>Send us the size and what you store, and we will come back with a proposal.</p>
+          <Button label="Request a quote" variant="primary" size="lg" href="/request-a-quote" />
+        </div>
+        <ul className={h.contacts} data-anim="right">
+          <li><span>Call</span><a href={contact.phoneHref}>{contact.phone}</a></li>
+          <li><span>Email</span><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
+          <li><span>Visit</span><Link href="/contact">{contact.address}</Link></li>
+        </ul>
       </section>
     </>
   );

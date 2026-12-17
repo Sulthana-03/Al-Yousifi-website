@@ -44,20 +44,37 @@ export const clients: [number, string][] = [
   [29, "CG Kuwait"], [30, "Albabtain Group"], [31, "Armada"],
 ];
 
-// Placeholders until the client sends real news.
-export const news = [1, 2, 3].map((n) => ({
-  slug: `sample-${n}`,
-  title: `Sample news headline ${n}`,
-  date: "Date to be provided",
-  summary: "Sample entry. The client's news will replace this text.",
-}));
+// Written for now from the services already described on the site. No events or dates
+// are claimed; replace these with the client's own news.
+export const news = [
+  {
+    slug: "products-from-stock",
+    title: "Racking and shelving from stock in Kuwait",
+    label: "Products",
+    summary: "A range of our products is available from stock in Kuwait. Ask us what suits your goods.",
+  },
+  {
+    slug: "planning-a-warehouse-layout",
+    title: "Planning a new warehouse layout",
+    label: "Design",
+    summary: "We measure your site and draw the system on computer, so columns and obstructions are solved early.",
+  },
+  {
+    slug: "moving-or-extending-racking",
+    title: "Moving or extending your racking",
+    label: "Services",
+    summary: "We move, correct and extend existing systems as your storage needs change.",
+  },
+];
 
 export const companyLinks: [string, string][] = [
+  ["Home", "/"],
+  ["About", "/about"],
+  ["Products", "/products"],
   ["Services", "/services"],
   ["Projects", "/projects"],
   ["Clients", "/clients"],
   ["News", "/news"],
-  ["About", "/about"],
-  ["Certificates", "/about#certificates"],
   ["Contact", "/contact"],
+  ["Certificates", "/about#certificates"],
 ];

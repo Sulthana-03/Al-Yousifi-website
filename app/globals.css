@@ -31,7 +31,9 @@ nav[aria-label="Main"] :is(a, button) { font-size: 1rem; }
 main form :is(label, input, textarea, button, span, p) { font-size: 1rem; }
 main form input { min-height: 46px; }
 header:has(nav[aria-label="Main"]), nav[aria-label="Main"] { border-color: var(--brand-grey); }
-nav[aria-label="Main"] { border-bottom: 4px solid var(--brand-grey); min-height: 72px; }
+/* The header stays above everything that scrolls under it. */
+.astryx-app-shell-header { z-index: 100; }
+nav[aria-label="Main"] { border-bottom: 1px solid var(--brand-grey); min-height: 76px; }
 
 /* Navigation: a gold line slides under each item; a second one shows how far you have read. */
 nav[aria-label="Main"] :is(a, button):not(.astryx-button) { position: relative; }
@@ -73,10 +75,13 @@ body::after {
 
   @supports (animation-timeline: scroll()) {
     body::after { animation: progress linear both; animation-timeline: scroll(root); }
+    /* The header lifts off the page once it is scrolled. */
+    nav[aria-label="Main"] { animation: raise linear both; animation-timeline: scroll(root); animation-range: 0 80px; }
   }
 }
 
 @keyframes drop { from { opacity: 0; transform: translateY(-10px); } }
+@keyframes raise { to { box-shadow: 0 8px 24px rgb(0 0 0 / 0.1); } }
 @keyframes progress { to { transform: scaleX(1); } }
 
 /* Roomier form boxes and larger labels. */
@@ -92,4 +97,39 @@ main form label, main form label span { font-size: 1rem; }
 /* No room for the quote button here; the hero and footer still offer it. */
 @media (min-width: 769px) and (max-width: 960px) {
   nav[aria-label="Main"] a[href="/request-a-quote"] { display: none; }
+}
+
+/* Loading screen on the first visit to a page. */
+.loader { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .loader { position: fixed; inset: 0; z-index: 2000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; background: #ffffff; pointer-events: none; animation: lift 450ms 900ms ease forwards; }
+  .loader img { width: 220px; height: auto; animation: appear 500ms ease both; }
+  .loader::after { content: ""; width: 220px; height: 3px; background: var(--color-accent); transform-origin: left; animation: fill 850ms cubic-bezier(0.4, 0, 0.2, 1) both; }
+}
+
+@keyframes appear { from { opacity: 0; transform: scale(0.92); } }
+@keyframes fill { from { transform: scaleX(0); } }
+@keyframes lift { to { opacity: 0; visibility: hidden; } }
+
+/* Pill buttons with a light that crosses them on hover. */
+.astryx-button { border-radius: 999px; position: relative; overflow: hidden; }
+
+/* Entrances, set going by components/home/Motion as each element comes into view. */
+[data-state="wait"] { opacity: 0; }
+[data-state="in"] { animation: 900ms calc(var(--i, 0) * 120ms) cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+[data-state="in"][data-anim="up"] { animation-name: from-below; }
+[data-state="in"][data-anim="left"] { animation-name: from-left; }
+[data-state="in"][data-anim="right"] { animation-name: from-right; }
+[data-state="in"][data-anim="zoom"] { animation-name: from-small; }
+[data-state="in"] h2::after { animation: fill 800ms 350ms cubic-bezier(0.16, 1, 0.3, 1) backwards; transform-origin: left; }
+
+@keyframes from-below { from { opacity: 0; transform: translateY(60px); } }
+@keyframes from-left { from { opacity: 0; transform: translateX(-80px); } }
+@keyframes from-right { from { opacity: 0; transform: translateX(80px); } }
+@keyframes from-small { from { opacity: 0; transform: scale(0.82); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .astryx-button::before { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.45) 50%, transparent 65%); translate: -110% 0; transition: translate 600ms ease; pointer-events: none; }
+  .astryx-button:hover::before { translate: 110% 0; }
 }

@@ -10,6 +10,8 @@ import {
   TopNavItem,
 } from "@astryxdesign/core/TopNav";
 import logo from "../../public/brand/logo.png";
+import { BackToTop } from "./BackToTop";
+import { HomeOnly } from "./HomeOnly";
 import { SiteFooter } from "./SiteFooter";
 
 const links = [
@@ -34,7 +36,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
             <TopNavHeading
               headingHref="/"
               logoLabel="Al-Yousifi home"
-              logo={<Image src={logo} alt="" priority style={{ width: "auto", height: 56 }} />}
+              logo={<Image src={logo} alt="" priority style={{ width: "auto", height: 66 }} />}
             />
           }
           startContent={
@@ -53,6 +55,8 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
     >
       {children}
       <SiteFooter />
+      <BackToTop />
+      <HomeOnly />
     </AppShell>
   );
 }

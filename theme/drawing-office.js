@@ -31,7 +31,7 @@ export const drawingOfficeTheme = {
     "--color-icon-secondary": "#4d5050",
     "--color-icon-accent": "#887549",
     "--color-accent": "#887549",
-    "--color-on-accent": "#000000",
+    "--color-on-accent": "#ffffff",
     "--color-accent-muted": "#e7e3db",
     "--color-neutral": "#8c919233",
     "--color-overlay-hover": "#8c919226",

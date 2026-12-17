@@ -13,7 +13,7 @@ export default async function Page({ params }: PageProps<"/news/[slug]">) {
 
   return (
     <>
-      <PageHead title={item.title} intro={item.date} trail={[["News", "/news"]]} />
+      <PageHead title={item.title} intro={item.label} trail={[["News", "/news"]]} />
       <section className={styles.section}>
         <p>{item.summary}</p>
       </section>

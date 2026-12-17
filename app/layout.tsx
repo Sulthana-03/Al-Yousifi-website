@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import logo from "../public/brand/logo.png";
 import { Geist, Jost } from "next/font/google";
 import { SiteShell } from "../components/layout/SiteShell";
 import { Providers } from "./providers";
@@ -16,6 +18,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${geist.variable} ${jost.variable}`}>
       <body>
+        <div className="loader" aria-hidden="true">
+          <Image src={logo} alt="" priority />
+        </div>
         <Providers>
           <SiteShell>{children}</SiteShell>
         </Providers>
