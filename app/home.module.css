@@ -641,3 +641,18 @@
 @media (max-width: 360px) {
   .heroFull.heroFull h1 { font-size: 1.625rem; }
 }
+
+/* Justified only where the lines are long enough for even spacing: the FAQ answers. */
+@media (min-width: 601px) {
+  .section .faq details p { text-align: justify; text-wrap: auto; }
+}
+
+/* A hyphenated word stays on one line. */
+.whole { white-space: nowrap; }
+
+/* The About text: one paragraph. */
+.section.split > div > p { text-wrap: pretty; }
+/* On desktops the text is the same width as the heading above it, with both edges straight. */
+@media (min-width: 1200px) {
+  .section.split > div > p { max-width: 458px; font-size: 1.0625rem; text-align: justify; text-wrap: wrap; }
+}

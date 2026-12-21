@@ -124,9 +124,9 @@ export default function Home() {
         <div data-anim="right">
           <h2 className={h.title}>Your racking and storage partner in Kuwait</h2>
           <p>
-            Adel Easa Al-Yousifi established the company to meet a need for a high-quality supplier. As part of the
-            Easa Husain Al-Yousifi &amp; Sons group, we work on storage of every size, from a single archive room
-            to a full warehouse.
+            Adel Easa <span className={h.whole}>Al-Yousifi</span> established the company to&nbsp;meet a&nbsp;need for{" "}
+            <span className={h.whole}>a high-quality</span> supplier. As part of the Easa Husain <span className={h.whole}>Al-Yousifi</span> &amp; Sons group, we work on storage
+            of every size, from a single archive room to a full&nbsp;warehouse.
           </p>
           <Button label="About Us" variant="primary" size="lg" href="/about" />
         </div>
