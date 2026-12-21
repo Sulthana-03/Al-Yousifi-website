@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Al-Yousifi website
 
-## Getting Started
+Website for Al-Yousifi General Trading & Contracting Co. (racking and shelving, Kuwait).
+Next.js 16 (static export) with the Astryx design system. Hosted on Firebase Hosting.
 
-First, run the development server:
+## Commands
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run dev     # local site at http://localhost:3000
+npm run lint    # code check
+npm run build   # builds the static site into out/
+npm start       # previews out/ with the Firebase emulator
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Pushing to `main` deploys by itself (see `.github/workflows`).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Where things are
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Folder | What is in it |
+| --- | --- |
+| `app/` | The pages (one folder per address), page-wide styles, `sitemap.ts`, `robots.ts` |
+| `components/home/` | Home page parts (industries list, project gallery, FAQ, product tabs, scroll motion) |
+| `components/layout/` | Header, top strip, menus, footer, WhatsApp and back-to-top buttons |
+| `components/sections/` | Parts shared by the inner pages (page heading, certificates, product gallery, quote band) |
+| `components/blog/` | Blog list, cards and article body |
+| `components/forms/` | Enquiry form (the backend is connected later, see `docs/forms.md`) |
+| `components/figures/` | Animated line drawings, generated from `figures-src/` by `scripts/build-figures.mjs` |
+| `components/seo/` | JSON-LD (facts for search engines) |
+| `content/` | All words and facts: `site.ts` (contact, clients, projects), `products.ts`, `industries.ts`, `faq.ts`, `blog.ts` |
+| `lib/` | `seo.ts` (page titles and share cards), `enquiry.ts` (form handling) |
+| `theme/` | The colour theme (logo gold and grey only) |
+| `public/images/` | Every picture, all in `.webp`: `brand`, `photos`, `products`, `clients`, `certificates`, `home` |
 
-## Learn More
+## Rules
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Change words and facts in `content/`, not inside the pages.
+- Colours: only the logo gold `#887549`, grey `#8c9192`, black, white and shades of them.
+- Pictures are saved as `.webp` (the only exception is `app/icon.png`, the browser tab icon, which Next.js needs as a PNG).
+- The public address used for search engines and share cards is `siteUrl` in `content/site.ts`. Change it when the final domain is chosen.
+- Old website addresses are redirected in `firebase.json`.

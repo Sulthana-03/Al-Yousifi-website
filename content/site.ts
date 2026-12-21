@@ -45,44 +45,35 @@ export const clients: [number, string][] = [
   [2, "KNPC"], [3, "National Bank of Kuwait"], [4, "Hyundai"], [5, "Ministry of Education"],
   [7, "KGL Holding"], [9, "Kharafi National"], [10, "Kuwait National Assembly"], [13, "American University of Kuwait"],
   [20, "Gucci"], [22, "Dar Al Shifa"], [25, "Mabanee"], [27, "Alghanim"],
-  [1, "Ali Abdulwahab"], [6, "Viva"], [8, "Sultan Records"], [11, "Asnaf"],
+  [1, "Ali Abdulwahab"], [6, "stc"], [8, "Sultan Records"], [11, "Asnaf"],
   [12, "City Centre"], [14, "Azadea"], [15, "Alforda"], [16, "American Mattress"],
-  [17, "Muhammed Abdulrahman"], [18, "Al Rashid"], [19, "Public Authority for Civil Information"], [21, "Al Salam International Hospital"],
+  [17, "Mohamed Abdulrahman Al-Bahar"], [18, "Al-Rashed"], [19, "Public Authority for Civil Information"], [21, "Al Salam International Hospital"],
   [23, "Wafra"], [24, "JTC"], [26, "Public Institution for Social Security"], [28, "Al Wazzan"],
-  [29, "CG Kuwait"], [30, "Albabtain Group"], [31, "Armada"],
-];
-
-// Written for now from the services already described on the site. No events or dates
-// are claimed; replace these with the client's own news.
-export const news = [
-  {
-    slug: "products-from-stock",
-    title: "Racking and shelving from stock in Kuwait",
-    label: "Products",
-    summary: "A range of our products is available from stock in Kuwait. Ask us what suits your goods.",
-  },
-  {
-    slug: "planning-a-warehouse-layout",
-    title: "Planning a new warehouse layout",
-    label: "Design",
-    summary: "We measure your site and draw the system on computer, so columns and obstructions are solved early.",
-  },
-  {
-    slug: "moving-or-extending-racking",
-    title: "Moving or extending your racking",
-    label: "Services",
-    summary: "We move, correct and extend existing systems as your storage needs change.",
-  },
+  [29, "Combined Group Contracting"], [30, "Albabtain Group"], [31, "Armada"],
 ];
 
 export const companyLinks: [string, string][] = [
   ["Home", "/"],
   ["About", "/about"],
   ["Products", "/products"],
+  ["Industries", "/#industries"],
   ["Services", "/services"],
   ["Projects", "/projects"],
-  ["Clients", "/clients"],
-  ["News", "/news"],
+  ["Insights", "/blog"],
   ["Contact", "/contact"],
+  ["Clients", "/clients"],
   ["Certificates", "/about#certificates"],
 ];
+
+// The address search engines are told about. Change it when the final domain is chosen.
+export const siteUrl = "https://al-yousifi-website.web.app";
+
+// Number used by the WhatsApp button (digits only, with country code). It is the site's phone number, so the two always match; the company must confirm it is a WhatsApp number.
+export const whatsapp = { number: contact.phone.replace(/\D/g, ""), message: "Hello, I would like to ask about racking and shelving." };
+
+export const company = {
+  name: "Al-Yousifi General Trading & Contracting Co.",
+  founded: 1984,
+  tagline: "Storage, planned to the metre.",
+  city: "Shuwaikh Industrial Area, Kuwait",
+};

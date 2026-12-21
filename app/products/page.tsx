@@ -4,8 +4,9 @@ import { PageHead } from "../../components/sections/PageHead";
 import { QuoteBand } from "../../components/sections/QuoteBand";
 import styles from "../../components/sections/site.module.css";
 import { groups } from "../../content/products";
+import { pageMeta } from "../../lib/seo";
 
-export const metadata = { title: "Products | Al-Yousifi Storage Systems" };
+export const metadata = pageMeta({ title: "Products", description: "Shelving systems, pallet racking, cantilever racking, mezzanine floors and storage accessories, supplied and installed in Kuwait.", path: "/products" });
 
 export default function Page() {
   return (

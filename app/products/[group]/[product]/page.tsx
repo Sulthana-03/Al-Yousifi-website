@@ -4,6 +4,7 @@ import { ProductGallery } from "../../../../components/sections/ProductGallery";
 import { QuoteBand } from "../../../../components/sections/QuoteBand";
 import styles from "../../../../components/sections/site.module.css";
 import { allProducts } from "../../../../content/products";
+import { pageMeta } from "../../../../lib/seo";
 
 export const dynamicParams = false;
 export const generateStaticParams = () =>
@@ -15,7 +16,8 @@ const find = (group: string, product: string) =>
 export async function generateMetadata({ params }: PageProps<"/products/[group]/[product]">) {
   const { group, product } = await params;
   const item = find(group, product);
-  return { title: `${item?.name} | Al-Yousifi Storage Systems`, description: item?.detail.summary };
+  if (!item) return {};
+  return pageMeta({ title: item.name, description: item.detail.summary, path: `/products/${group}/${product}`, image: item.photos[0] });
 }
 
 export default async function Page({ params }: PageProps<"/products/[group]/[product]">) {

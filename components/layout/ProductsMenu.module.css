@@ -1,0 +1,20 @@
+/* Four columns on a wide panel, one column in the phone menu. */
+.menu { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--spacing-2) var(--spacing-4); width: 100%; }
+.column { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.column li { margin: 0; }
+
+/* The group name leads its column in the logo gold. */
+.group { margin-bottom: var(--spacing-1); }
+.group a, .group a * { color: var(--color-accent); font-weight: 600; }
+
+/* The link to the whole range runs under all the columns. */
+.all { grid-column: 1 / -1; margin: var(--spacing-2) 0 0; padding-top: var(--spacing-2); border-top: 1px solid var(--color-border-emphasized); }
+.all a, .all a * { color: var(--color-accent); font-weight: 600; }
+
+@media (max-width: 1100px) {
+  .menu { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  .menu { grid-template-columns: minmax(0, 1fr); }
+}

@@ -4,8 +4,9 @@ import { EnquiryForm } from "../../components/forms/EnquiryForm";
 import { PageHead } from "../../components/sections/PageHead";
 import styles from "../../components/sections/site.module.css";
 import { contact } from "../../content/site";
+import { pageMeta } from "../../lib/seo";
 
-export const metadata = { title: "Contact | Al-Yousifi Storage Systems" };
+export const metadata = pageMeta({ title: "Contact", description: "Call, email or visit Al-Yousifi in the Shuwaikh Industrial Area, Kuwait, for racking and shelving enquiries.", path: "/contact" });
 
 export default function Page() {
   return (

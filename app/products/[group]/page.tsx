@@ -6,13 +6,16 @@ import { PageHead } from "../../../components/sections/PageHead";
 import { QuoteBand } from "../../../components/sections/QuoteBand";
 import styles from "../../../components/sections/site.module.css";
 import { groups } from "../../../content/products";
+import { pageMeta } from "../../../lib/seo";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => groups.map((g) => ({ group: g.slug }));
 
 export async function generateMetadata({ params }: PageProps<"/products/[group]">) {
   const { group } = await params;
-  return { title: `${groups.find((g) => g.slug === group)?.name} | Al-Yousifi Storage Systems` };
+  const found = groups.find((g) => g.slug === group);
+  if (!found) return {};
+  return pageMeta({ title: found.name, description: found.text, path: `/products/${group}`, ...(found.photo && { image: found.photo }) });
 }
 
 export default async function Page({ params }: PageProps<"/products/[group]">) {

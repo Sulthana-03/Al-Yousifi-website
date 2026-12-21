@@ -13,14 +13,17 @@ import logo from "../../public/images/brand/logo.webp";
 import { BackToTop } from "./BackToTop";
 import { HomeOnly } from "./HomeOnly";
 import { LogoToTop } from "./LogoToTop";
+import { ProductsMenu } from "./ProductsMenu";
 import { SiteFooter } from "./SiteFooter";
 import { SocialLinks } from "./SocialLinks";
+import { TopStrip } from "./TopStrip";
+import { WhatsAppButton } from "./WhatsAppButton";
 
 const links = [
+  ["Industries", "/#industries"],
   ["Services", "/services"],
   ["Projects", "/projects"],
-  ["Clients", "/clients"],
-  ["News", "/news"],
+  ["Insights", "/blog"],
   ["Contact", "/contact"],
 ];
 
@@ -34,6 +37,8 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       // Below 1024px the menu icon takes the links' place, so the logo keeps its size.
       mobileNav={{ breakpoint: "lg" }}
       topNav={
+        <>
+        <TopStrip />
         <TopNav
           label="Main"
           heading={
@@ -46,20 +51,22 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
           startContent={
             <>
               <TopNavItem label="Home" href="/" isSelected={path === "/"} />
-              <TopNavItem label="About" href="/about" isSelected={path === "/about"} />
-              <TopNavItem label="Products" href="/products" isSelected={path.startsWith("/products")} />
+              <TopNavItem label="About Us" href="/about" isSelected={path === "/about"} />
+              <ProductsMenu />
               {links.map(([label, href]) => (
-                <TopNavItem key={href} label={label} href={href} isSelected={path === href} />
+                <TopNavItem key={href} label={label} href={href} isSelected={path === href || (href === "/blog" && path.startsWith("/blog"))} />
               ))}
               <SocialLinks className="in-menu" />
             </>
           }
           endContent={<Button label="Request a quote" variant="primary" href="/request-a-quote" />}
         />
+        </>
       }
     >
       {children}
       <SiteFooter />
+      <WhatsAppButton />
       <BackToTop />
       <HomeOnly />
       <LogoToTop />

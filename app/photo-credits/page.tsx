@@ -1,7 +1,8 @@
 import { PageHead } from "../../components/sections/PageHead";
 import styles from "../../components/sections/site.module.css";
+import { pageMeta } from "../../lib/seo";
 
-export const metadata = { title: "Photo credits | Al-Yousifi Storage Systems" };
+export const metadata = pageMeta({ title: "Photo credits", description: "Credits and licences for the photographs used on this website.", path: "/photo-credits" });
 
 const commons = "https://commons.wikimedia.org/wiki/File:";
 

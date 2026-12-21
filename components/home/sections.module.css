@@ -1,0 +1,101 @@
+/* Three home sections without boxes: Industries as a list beside one large photograph, Products as catalogue rows,
+   and Projects as a gallery that scrolls sideways. Gold, grey, black and white only. */
+
+/* ---- Industries: a plain list; the photograph beside it changes with the row you point at ---- */
+.stage { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: calc(var(--spacing-12) * 1.2); align-items: start; }
+.list { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.item { border-top: 1px solid var(--color-border-emphasized); }
+.item:last-child { border-bottom: 1px solid var(--color-border-emphasized); }
+.pick { display: grid; grid-template-columns: 52px minmax(0, 1fr) 28px; align-items: center; width: 100%; min-height: 76px; padding: var(--spacing-5, 20px) 0; border: 0; background: none; color: var(--color-text-primary); font-family: var(--font-family-heading); font-size: clamp(1.25rem, 2.1vw, 1.875rem); font-weight: 500; letter-spacing: -0.015em; line-height: 1.15; text-align: left; cursor: pointer; transition: color 250ms, padding-left 350ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+.no { color: var(--color-text-secondary); font-family: var(--font-family-body, inherit); font-size: 0.875rem; font-weight: 600; letter-spacing: 0.12em; transition: color 250ms; }
+.go { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; opacity: 0; translate: -8px 8px; transition: opacity 300ms, translate 300ms; }
+.pick:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+.on .pick { padding-left: var(--spacing-3); color: var(--color-accent); }
+.on .no { color: var(--color-accent); }
+.on .go { opacity: 1; translate: 0 0; }
+/* The sentence opens under the chosen row. */
+.body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 450ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+.on .body { grid-template-rows: 1fr; }
+.body > div { overflow: hidden; }
+.body p { margin: 0; padding: 0 var(--spacing-4) var(--spacing-6) calc(52px + var(--spacing-3)); color: var(--color-text-secondary); font-size: 1rem; line-height: 1.6; text-wrap: balance; }
+
+.photos { position: relative; height: 500px; margin-top: calc(var(--spacing-8) * -1); overflow: hidden; border-radius: 32px; background: color-mix(in srgb, var(--brand-grey) 30%, #000000); isolation: isolate; }
+.photos img { object-fit: cover; opacity: 0; scale: 1.08; transition: opacity 700ms ease, scale 1400ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+.photos img.shown { opacity: 1; scale: 1; }
+.photos::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, transparent 35%, rgb(0 0 0 / 0.72) 100%); }
+.caption { position: absolute; left: var(--spacing-8); right: var(--spacing-8); bottom: var(--spacing-8); z-index: 2; display: flex; align-items: flex-end; justify-content: space-between; gap: var(--spacing-4); margin: 0; color: #ffffff; }
+.caption strong { color: #ffffff; font-family: var(--font-family-heading); font-size: clamp(1.5rem, 2.6vw, 2.25rem); font-weight: 500; letter-spacing: -0.02em; line-height: 1.1; }
+
+/* ---- Projects: tall photographs in a row that scrolls sideways ---- */
+.bleed { overflow-x: clip; }
+/* The row runs from one edge of the screen to the other; the first photo still lines up with the page text. */
+.reel { --gutter: max(var(--spacing-6), calc((100vw - 1180px) / 2)); position: relative; margin-inline: calc(50% - 50vw); }
+.reel .track { display: flex; gap: var(--spacing-6); margin: 0; padding-block: 0 var(--spacing-6); padding-inline: var(--spacing-8) var(--gutter); scroll-padding-inline: var(--spacing-8); overflow-x: auto; list-style: none; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.track::-webkit-scrollbar { display: none; }
+.track:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 4px; border-radius: 12px; }
+.slide { flex: 0 0 min(340px, 78%); scroll-snap-align: start; }
+.reel .slide:nth-child(even) { margin-top: var(--spacing-12); }
+.slide a { display: block; color: inherit; text-decoration: none; }
+.slidePhoto { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 26px; }
+.slidePhoto img { object-fit: cover; transition: transform 1000ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+.slide a:is(:hover, :focus-visible) img { transform: scale(1.07); }
+.slideText { display: block; padding-top: var(--spacing-4); }
+.slideText h3 { margin: 0 0 var(--spacing-1); font-size: 1.25rem; letter-spacing: -0.01em; background: linear-gradient(var(--color-accent), var(--color-accent)) 0 100% / 0 2px no-repeat; width: fit-content; transition: background-size 400ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+.slide a:is(:hover, :focus-visible) h3 { background-size: 100% 2px; }
+.slideText p { margin: 0; color: var(--color-accent); font-size: 0.9375rem; font-weight: 600; }
+.controls { padding-inline: var(--gutter); display: flex; align-items: center; gap: var(--spacing-6); margin-top: var(--spacing-6); }
+.bar { position: relative; flex: 1; height: 3px; overflow: hidden; border-radius: 3px; background: var(--color-border-emphasized); }
+.bar span { position: absolute; inset: 0; background: var(--color-accent); transform: scaleX(var(--p, 0.25)); transform-origin: left; transition: transform 150ms linear; }
+
+/* ---- Motion ---- */
+@media (prefers-reduced-motion: no-preference) {
+}
+@media (prefers-reduced-motion: reduce) {
+  .photos img, .body, .pick, .go, .bar span { transition: none; }
+}
+
+/* ---- Smaller screens ---- */
+@media (max-width: 960px) {
+  .stage { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-8); }
+  .photos { order: -1; height: auto; margin-top: 0; aspect-ratio: 4 / 3; border-radius: 24px; }
+  .caption { left: var(--spacing-5, 20px); right: var(--spacing-5, 20px); bottom: var(--spacing-5, 20px); }
+  .reel .slide:nth-child(even) { margin-top: var(--spacing-8); }
+}
+@media (max-width: 600px) {
+  .pick { grid-template-columns: 40px minmax(0, 1fr) 24px; }
+  .body p { padding: 0 0 var(--spacing-5, 20px) 40px; }
+}
+
+/* Client logos on the dark photo: a lighter wash so the warehouse shows, and smaller tiles. */
+.clients.clients::before { background: color-mix(in srgb, color-mix(in srgb, var(--brand-grey) 56%, #000000) 80%, transparent); }
+.clients.clients li { width: 160px; height: 96px; border-radius: 16px; }
+.clients.clients li img { width: 118px; height: 70px; }
+@media (max-width: 900px) { .clients.clients li { width: auto; height: auto; } .clients.clients li img { width: 140px; height: 84px; } }
+/* Less space between the clients heading and the first row of logos. */
+.clients.clients > header { margin-bottom: var(--spacing-4); }
+/* The photo only sets the scene: softened and desaturated so the logos are what you look at. */
+.clients.clients { overflow: clip; }
+.clients.clients > img { filter: blur(1.5px) grayscale(0.25); scale: 1.03; }
+/* The logo rows run to both edges of the screen and fade out gently, so no tile is cut off at the page margin. */
+@media (min-width: 901px) {
+  .clients.clients > div { margin-inline: calc(50% - 50vw); }
+  .clients.clients > div > div { mask-image: linear-gradient(90deg, transparent, #000000 160px, #000000 calc(100% - 160px), transparent); }
+}
+/* Just a centred heading over the logos, in a shorter band. */
+.clients.clients { padding-block: var(--spacing-12); }
+.clients.clients > header { max-width: none; margin-inline: auto; margin-bottom: var(--spacing-8); text-align: center; }
+.clients.clients > header h2 { margin: 0; }
+.clients.clients > header h2::after { margin-inline: auto; }
+.clients.clients > header { align-items: center; width: 100%; }
+/* Industry rows: the number and the name sized as a pair. */
+.list .pick { grid-template-columns: 56px minmax(0, 1fr) 24px; min-height: 68px; padding-block: var(--spacing-4); font-size: 1.375rem; }
+.list .no { font-family: var(--font-family-heading); font-size: 1.25rem; letter-spacing: 0.02em; color: var(--color-accent); }
+.list .go { width: 22px; height: 22px; }
+.list .body p { padding-left: calc(56px + var(--spacing-3)); }
+@media (max-width: 600px) { .list .pick { grid-template-columns: 44px minmax(0, 1fr) 24px; font-size: 1.125rem; } .list .no { font-size: 1.0625rem; } .list .body p { padding-left: 44px; } }
+/* Wide screens: the photograph starts level with the section heading and ends level with the list. */
+@media (min-width: 1100px) {
+  .stage .photos { align-self: stretch; height: auto; min-height: 560px; margin-top: -148px; }
+}
+/* The shade under the caption: the product cards' grey, only over the lower part of the photograph. */
+.stage .photos::after { background: linear-gradient(180deg, transparent 72%, rgb(34 37 38 / 0.62) 86%, rgb(34 37 38 / 0.92) 100%); }

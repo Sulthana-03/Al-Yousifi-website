@@ -55,3 +55,18 @@
 .footer nav a { display: flex; align-items: center; min-height: 44px; min-width: 44px; padding-block: 0; }
 .footer address a { min-height: 44px; align-items: center; }
 .pair { row-gap: 0; }
+
+/* WhatsApp sits in the corner; once the back-to-top button appears it takes the corner and WhatsApp stacks above it. */
+.whatsapp { position: fixed; right: var(--spacing-6); bottom: var(--spacing-6); z-index: 41; display: grid; place-content: center; width: 56px; height: 56px; border-radius: 50%; background: var(--color-accent); color: var(--color-background-surface); box-shadow: 0 4px 14px rgb(0 0 0 / 0.16); transition: transform 200ms, box-shadow 200ms; }
+.whatsapp svg { width: 28px; height: 28px; }
+.whatsapp:is(:hover, :focus-visible) { transform: translateY(-3px); box-shadow: 0 8px 20px rgb(0 0 0 / 0.22); }
+.whatsapp:focus-visible { outline: 3px solid var(--color-text-primary); outline-offset: 3px; }
+:global(html[data-to-top]) .whatsapp { bottom: calc(var(--spacing-6) + 68px); }
+@media (prefers-reduced-motion: no-preference) {
+  .whatsapp { transition: transform 200ms, box-shadow 200ms, bottom 250ms ease; }
+}
+/* On narrower screens the corner button would cover the hero, so it arrives once the visitor scrolls. */
+@media (max-width: 1360px) {
+  .whatsapp { visibility: hidden; opacity: 0; }
+  :global(html[data-to-top]) .whatsapp { visibility: visible; opacity: 1; }
+}

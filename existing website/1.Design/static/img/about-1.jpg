@@ -1,9 +1,0 @@
-HTTP/1.1 206 Partial Content
-Date: Wed, 11 Aug 2021 07:12:34 GMT
-Server: Apache
-Upgrade: h2,h2c
-Connection: Upgrade, Keep-Alive
-Last-Modified: Thu, 03 Jun 2021 16:22:23 GMT
-ETag: "534cc79-1a057-5c3defae6af92"
-Accept-Ranges: bytes
-Content-Length: 75

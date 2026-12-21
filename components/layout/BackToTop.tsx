@@ -15,6 +15,14 @@ export function BackToTop() {
     return () => window.removeEventListener("scroll", check);
   }, []);
 
+  /* Tells the WhatsApp button to step up and make room while this button is showing. */
+  useEffect(() => {
+    const root = document.documentElement;
+    if (shown) root.setAttribute("data-to-top", "");
+    else root.removeAttribute("data-to-top");
+    return () => root.removeAttribute("data-to-top");
+  }, [shown]);
+
   if (!shown) return null;
 
   const toTop = () => {

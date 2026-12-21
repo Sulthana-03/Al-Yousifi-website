@@ -36,7 +36,17 @@
       },
       {
         "source": "/News.html",
-        "destination": "/news",
+        "destination": "/blog",
+        "type": 301
+      },
+      {
+        "source": "/news",
+        "destination": "/blog",
+        "type": 301
+      },
+      {
+        "source": "/news/:slug",
+        "destination": "/blog/:slug",
         "type": 301
       },
       {

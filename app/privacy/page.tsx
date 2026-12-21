@@ -1,8 +1,9 @@
 import { PageHead } from "../../components/sections/PageHead";
 import styles from "../../components/sections/site.module.css";
 import { contact } from "../../content/site";
+import { pageMeta } from "../../lib/seo";
 
-export const metadata = { title: "Privacy policy | Al-Yousifi Storage Systems" };
+export const metadata = pageMeta({ title: "Privacy policy", description: "How Al-Yousifi handles the details you send through this website.", path: "/privacy" });
 
 export default function Page() {
   return (

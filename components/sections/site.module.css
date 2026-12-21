@@ -433,6 +433,8 @@
 .section.onPhoto p,
 .section.onPhoto a:not(:global(.astryx-button)) { color: var(--color-text-primary); }
 .section.onPhoto :global(.astryx-button) { background-color: var(--color-background-surface); }
+.section.onPhoto :global(.astryx-button),
+.section.onPhoto :global(.astryx-button) span { color: var(--color-text-primary); }
 .section.onPhoto.head { padding-block: var(--spacing-12); }
 .section.band { padding-block: calc(var(--spacing-12) * 1.5); }
 .band h2 { margin: 0; }
@@ -505,7 +507,7 @@
 @media (min-width: 901px) {
   .section .feature p,
   .section .split > p,
-  .section.prose p { text-align: justify; hyphens: auto; }
+  .section.prose p { text-align: left; hyphens: manual; }
 }
 
 /* Justifying this one leaves wide gaps between words. */

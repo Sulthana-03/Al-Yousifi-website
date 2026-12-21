@@ -3,14 +3,15 @@ import { Certificates } from "../../components/sections/Certificates";
 import { PageHead } from "../../components/sections/PageHead";
 import { QuoteBand } from "../../components/sections/QuoteBand";
 import styles from "../../components/sections/site.module.css";
+import { pageMeta } from "../../lib/seo";
 
-export const metadata = { title: "About | Al-Yousifi Storage Systems" };
+export const metadata = pageMeta({ title: "About", description: "Al-Yousifi General Trading & Contracting Co. was established in Kuwait in 1984 by Adel Easa Al-Yousifi and is part of the Easa Husain Al-Yousifi & Sons group. We design, supply and install racking and shelving.", path: "/about" });
 
 const blocks = [
   ["Our history", "Adel Easa Al-Yousifi established Al-Yousifi General Trading & Contracting Co. in 1984 to meet a need for a high-quality supplier of general products. The company soon moved into government tendering and won many competitive tenders."],
   ["Mission and vision", "To invest actively while keeping the highest standards of ethics and professionalism, using our chosen business areas to create value for everyone involved."],
   ["Social responsibility", "We believe every business should be charitable and supportive to all its stakeholders."],
-  ["Part of a group", "The company belongs to the Easa Husain Al-Yousifi & Sons group, whose founder opened his first business in Kuwait in 1952."],
+  ["Part of a group", "The company belongs to the Easa Husain Al-Yousifi & Sons group."],
 ];
 
 const pictures = [

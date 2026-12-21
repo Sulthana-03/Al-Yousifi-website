@@ -3,8 +3,9 @@ import { PageHead } from "../../components/sections/PageHead";
 import { QuoteBand } from "../../components/sections/QuoteBand";
 import styles from "../../components/sections/site.module.css";
 import { process } from "../../content/site";
+import { pageMeta } from "../../lib/seo";
 
-export const metadata = { title: "Services | Al-Yousifi Storage Systems" };
+export const metadata = pageMeta({ title: "Services", description: "Consultation, design, supply and installation of racking and shelving in Kuwait, and moving, correcting or extending existing systems.", path: "/services" });
 
 const after = [
   ["Shifting", "Moving an existing system to a new place."],
