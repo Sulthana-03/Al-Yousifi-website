@@ -64,6 +64,7 @@ export function SiteFooter() {
         </div>
         <div className={styles.base}>
           <span>© 2026 Al-Yousifi General Trading &amp; Contracting Co.</span>
+          <Link href="/privacy">Privacy policy</Link>
         </div>
       </div>
     </footer>

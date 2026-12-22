@@ -57,3 +57,22 @@
   .article .body { font-size: 1.0625rem; }
   .article .body h2 { font-size: 1.5rem; }
 }
+
+/* Article with its contents beside it. */
+.reading { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: var(--spacing-10); align-items: start; max-width: 1100px; margin-inline: auto; }
+.reading .article { max-width: none; margin: 0; }
+.article .body h2 { scroll-margin-top: 100px; }
+.contents { position: sticky; top: 100px; padding: var(--spacing-6); border: 1px solid var(--color-border); border-radius: 18px; background: var(--color-background-surface); }
+.contents summary { min-height: 32px; font-weight: 600; cursor: pointer; }
+.contents nav a, .share a { display: flex; align-items: center; min-height: 44px; color: var(--color-text-primary); }
+.contents nav a:hover, .share a:hover { color: var(--color-accent); text-decoration: underline; }
+.narrow { display: none; }
+@media (max-width: 900px) {
+  .wide { display: none; }
+  .narrow { display: block; }
+}
+.share { margin-top: var(--spacing-4); padding-top: var(--spacing-4); border-top: 1px solid var(--color-border); font-weight: 600; }
+@media (max-width: 900px) {
+  .reading { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-6); }
+  .contents { position: static; order: -1; }
+}

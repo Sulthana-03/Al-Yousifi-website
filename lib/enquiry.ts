@@ -9,16 +9,19 @@ export type Enquiry = {
   product: string;
   space: string;
   area: string;
+  industry: string;
+  location: string;
+  consent: string;
   message: string;
 };
 
 export type Errors = Partial<Record<keyof Enquiry, string>>;
 
 export const emptyEnquiry: Enquiry = {
-  name: "", company: "", phone: "", email: "", subject: "", product: "", space: "", area: "", message: "",
+  name: "", company: "", phone: "", email: "", subject: "", product: "", space: "", area: "", industry: "", location: "", consent: "", message: "",
 };
 
-export function validate(v: Enquiry): Errors {
+export function validate(v: Enquiry, kind: "contact" | "quote" = "contact"): Errors {
   const errors: Errors = {};
   const phone = v.phone.trim();
   const email = v.email.trim();
@@ -34,6 +37,8 @@ export function validate(v: Enquiry): Errors {
   }
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) errors.email = "Enter an email address, for example name@company.com.";
   if (v.area.trim() && !/^\d+([.,]\d+)?$/.test(v.area.trim())) errors.area = "Enter the area as a number.";
+  if (kind === "quote" && !v.company.trim()) errors.company = "Enter your company name.";
+  if (!v.consent) errors.consent = "Tick the box so we can reply to you.";
   if (v.message.trim().length < 10) errors.message = "Tell us a little more (at least 10 characters).";
   return errors;
 }

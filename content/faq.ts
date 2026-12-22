@@ -28,6 +28,6 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: "Where are you based, and since when?",
-    a: "We are in the Shuwaikh Industrial Area, near the ROC roundabout, and have been established since 1984.",
+    a: "We are in Shuwaikh, Block C, Street 30, in the Sweet Land Chocolate Factory building (1st floor), and have been established since 1984.",
   },
 ];

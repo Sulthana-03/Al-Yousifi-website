@@ -1,12 +1,12 @@
 // All words and facts on the site. Change them here, not in the pages.
-// Contact details are from alyousifiracking.com and still need the client's confirmation.
+// Contact details are from the old website (existing website/1.Design/Contact.html) and still need the client's confirmation.
 
 export const contact = {
-  phone: "+965 9407 1270",
-  phoneHref: "tel:+96594071270",
-  fax: "+965 2481 2104",
-  email: "director.racking@alyousifi.net",
-  address: "Shuwaikh Industrial Area, near ROC roundabout, Kuwait",
+  phone: "+965 2220 2493",
+  phoneHref: "tel:+96522202493",
+  fax: "2484 0847",
+  email: "info@alyousifi.net",
+  address: "Shuwaikh, Block C, Street 30, Sweet Land Chocolate Factory, 1st Floor, Kuwait",
 };
 
 // Paste each page's address into href. While it is empty the icon shows but does not link.
@@ -27,18 +27,29 @@ export const process = [
 export type ProjectType = "Warehouse" | "Retail" | "Archive";
 
 // No type is given where the source does not show what the job was.
-export const projects: { client: string; work: string; type?: ProjectType }[] = [
-  { client: "KGL", work: "Mina Abdulla warehouse", type: "Warehouse" },
-  { client: "Azadea", work: "Decathlon warehouse", type: "Retail" },
-  { client: "Azadea", work: "Pull & Bear basement, The Avenues", type: "Retail" },
-  { client: "Kharafi National", work: "Sulaibiya project" },
-  { client: "Sultan Record Management", work: "Ahmadiah project", type: "Archive" },
-  { client: "International Hospital", work: "Archival storage room", type: "Archive" },
+// `photo` is a representative picture, not a photograph of the job. `size` only where the company has stated it.
+type Project = { client: string; work: string; type?: ProjectType; location?: string; size?: string; industry?: string; photo?: string; systems?: string[] };
+
+const projectList: Project[] = [
+  { client: "KGL", work: "Mina Abdulla warehouse", type: "Warehouse", location: "Mina Abdulla, Kuwait", size: "25,000 m²", industry: "warehousing-logistics", photo: "/images/home/project-1.webp", systems: ["heavy-duty", "drive-in", "mezzanine"] },
+  { client: "Azadea", work: "Decathlon warehouse", type: "Retail", industry: "retail-supermarkets", photo: "/images/home/project-2.webp", systems: ["heavy-duty", "twin-bay", "plastic-bins"] },
+  { client: "Azadea", work: "Pull & Bear basement, The Avenues", type: "Retail", location: "The Avenues, Kuwait", industry: "retail-supermarkets", photo: "/images/home/project-3.webp", systems: ["bolted-shelving", "long-span-picking", "multi-tier"] },
+  { client: "Kharafi National", work: "Sulaibiya project", location: "Sulaibiya, Kuwait", photo: "/images/home/project-4.webp", systems: ["heavy-duty", "cantilever", "medium-duty"] },
+  { client: "Sultan Record Management", work: "Ahmadiah project", type: "Archive", industry: "archives-records", photo: "/images/home/project-5.webp", systems: ["mobile-shelving", "bolted-shelving", "bolt-free-shelving"] },
+  { client: "International Hospital", work: "Archival storage room", type: "Archive", industry: "healthcare", photo: "/images/home/project-6.webp", systems: ["mobile-shelving", "bolted-shelving", "plastic-bins"] },
   { client: "Ali Abdulwahab", work: "Agility warehouse", type: "Warehouse" },
   { client: "Al Wafir", work: "Kabd warehouse", type: "Warehouse" },
   { client: "Hassan Abdul", work: "Furniture warehouse", type: "Warehouse" },
   { client: "Babtain", work: "Mina Abdulla project" },
 ];
+
+const toSlug = (p: Project) => {
+  const client = p.client.toLowerCase();
+  const work = p.work.toLowerCase().replace(/, the avenues$/, "");
+  return `${client} ${work}`.replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+};
+
+export const projects = projectList.map((p) => ({ ...p, slug: toSlug(p) }));
 
 // [logo file number, name]. The first twelve also appear on the home page.
 export const clients: [number, string][] = [
@@ -56,24 +67,24 @@ export const companyLinks: [string, string][] = [
   ["Home", "/"],
   ["About", "/about"],
   ["Products", "/products"],
-  ["Industries", "/#industries"],
+  ["Industries", "/industries"],
   ["Services", "/services"],
   ["Projects", "/projects"],
   ["Insights", "/blog"],
   ["Contact", "/contact"],
   ["Clients", "/clients"],
-  ["Certificates", "/about#certificates"],
+  ["Certificates", "/certificates"],
 ];
 
 // The address search engines are told about. Change it when the final domain is chosen.
 export const siteUrl = "https://al-yousifi-website.web.app";
 
-// Number used by the WhatsApp button (digits only, with country code). It is the site's phone number, so the two always match; the company must confirm it is a WhatsApp number.
-export const whatsapp = { number: contact.phone.replace(/\D/g, ""), message: "Hello, I would like to ask about racking and shelving." };
+// Number used by the WhatsApp button (digits only, with country code). The old website folder has no WhatsApp number, so this is the mobile number from alyousifiracking.com. The company must confirm it.
+export const whatsapp = { number: "96594071270", message: "Hello, I would like to ask about racking and shelving." };
 
 export const company = {
   name: "Al-Yousifi General Trading & Contracting Co.",
   founded: 1984,
   tagline: "Storage, planned to the metre.",
-  city: "Shuwaikh Industrial Area, Kuwait",
+  city: "Shuwaikh, Kuwait",
 };

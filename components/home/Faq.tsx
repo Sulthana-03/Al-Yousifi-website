@@ -4,11 +4,11 @@ import h from "../../app/home.module.css";
 
 /* Questions open one by one with plain details/summary, so they work without script and read fully to search engines.
    Beside the list sits a short note for anyone whose question is not here. */
-export function Faq() {
+export function Faq({ items = faqs, askLink = false }: { items?: { q: string; a: string }[]; askLink?: boolean }) {
   return (
     <section className={h.faqLayout} aria-label="Frequently asked questions">
       <ol className={h.faq}>
-        {faqs.map((item, i) => (
+        {items.map((item, i) => (
           <li key={item.q}>
             <details name="faq" open={i === 0}>
               <summary>
@@ -26,7 +26,7 @@ export function Faq() {
       <aside className={h.faqAside}>
         <h3>Still have a question?</h3>
         <p>Send us the size of your space and what you store, and we will come back with a proposal.</p>
-        <Button label="Request a quote" variant="primary" href="/request-a-quote" />
+        {askLink ? <Button label="Ask us a question" variant="primary" href="/contact" /> : <Button label="Request a quote" variant="primary" href="/request-a-quote" />}
       </aside>
     </section>
   );

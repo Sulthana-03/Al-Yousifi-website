@@ -14,3 +14,6 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.error { margin: var(--spacing-1) 0 0; font-weight: 600; }
+.privacy { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; }

@@ -1,13 +1,17 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
+import Link from "next/link";
+import { CheckboxInput } from "@astryxdesign/core/CheckboxInput";
+import { FileInput } from "@astryxdesign/core/FileInput";
 import { Banner } from "@astryxdesign/core/Banner";
 import { Button } from "@astryxdesign/core/Button";
 import { Selector } from "@astryxdesign/core/Selector";
 import { TextArea } from "@astryxdesign/core/TextArea";
 import { TextInput } from "@astryxdesign/core/TextInput";
 import { allProducts } from "../../content/products";
+import { industries } from "../../content/industries";
 import { contact } from "../../content/site";
 import { emptyEnquiry, submitEnquiry, validate, type Enquiry, type Errors, type SubmitResult } from "../../lib/enquiry";
 import styles from "./EnquiryForm.module.css";
@@ -16,10 +20,13 @@ const productOptions = [
   ...allProducts.map((p) => ({ value: p.slug, label: p.name })),
   { value: "not-sure", label: "Not sure yet" },
 ];
+const industryOptions = [...industries.map((i) => ({ value: i.slug, label: i.name })), { value: "other", label: "Other" }];
 const spaceOptions = ["Warehouse", "Office", "Shop or showroom", "Archive", "Other"];
 
 export function EnquiryForm({ kind }: { kind: "contact" | "quote" }) {
+  const router = useRouter();
   const wanted = useSearchParams().get("product") ?? "";
+  const [layout, setLayout] = useState<File | null>(null);
   const [values, setValues] = useState<Enquiry>({
     ...emptyEnquiry,
     product: productOptions.some((o) => o.value === wanted) ? wanted : "",
@@ -34,7 +41,7 @@ export function EnquiryForm({ kind }: { kind: "contact" | "quote" }) {
     setValues(next);
     setResult(null);
     // once a field shows an error, re-check it as the visitor types
-    if (errors[key]) setErrors({ ...errors, [key]: validate(next)[key] });
+    if (errors[key]) setErrors({ ...errors, [key]: validate(next, kind)[key] });
   }
 
   const status = (key: keyof Enquiry) =>
@@ -52,7 +59,7 @@ export function EnquiryForm({ kind }: { kind: "contact" | "quote" }) {
   async function onSubmit(event: React.FormEvent) {
     event.preventDefault();
     if (isSending) return;
-    const found = validate(values);
+    const found = validate(values, kind);
     setErrors(found);
     const first = Object.keys(found)[0];
     if (first) {
@@ -61,7 +68,10 @@ export function EnquiryForm({ kind }: { kind: "contact" | "quote" }) {
     }
     setSending(true);
     try {
-      setResult(await submitEnquiry(kind, values));
+      const sent = await submitEnquiry(kind, values);
+      // The thank-you page is only for a message that was really accepted.
+      if (sent === "sent") router.push("/thank-you");
+      else setResult(sent);
     } catch {
       setResult("failed");
     } finally {
@@ -72,7 +82,7 @@ export function EnquiryForm({ kind }: { kind: "contact" | "quote" }) {
   return (
     <form ref={formRef} noValidate onSubmit={onSubmit} className={styles.form}>
       <TextInput label="Name" isRequired autoComplete="name" {...text("name")} />
-      <TextInput label="Company" autoComplete="organization" {...text("company")} />
+      <TextInput label="Company" isRequired={kind === "quote"} autoComplete="organization" {...text("company")} />
       <TextInput label="Phone" type="tel" autoComplete="tel" description="Phone or email is required." {...text("phone")} />
       <TextInput label="Email" type="email" autoComplete="email" {...text("email")} />
       {kind === "contact" ? (
@@ -90,16 +100,32 @@ export function EnquiryForm({ kind }: { kind: "contact" | "quote" }) {
           />
           <Selector
             size="lg"
+            label="Industry"
+            options={industryOptions}
+            value={values.industry || undefined}
+            onChange={(value: string) => change("industry", value)}
+          />
+          <Selector
+            size="lg"
             label="Type of space"
             options={spaceOptions}
             value={values.space || undefined}
             onChange={(value: string) => change("space", value)}
           />
           <TextInput label="Approximate area in square metres" {...text("area")} />
+          <TextInput label="Project location" {...text("location")} />
+          <div className={styles.wide}>
+            <FileInput label="Attach your floor layout" isOptional accept=".pdf,.jpg,.jpeg,.png,.dwg" maxSize={10 * 1024 * 1024} value={layout} onChange={(files) => setLayout(Array.isArray(files) ? files[0] ?? null : files)} />
+          </div>
         </>
       )}
       <div className={styles.wide}>
         <TextArea label="Message" isRequired rows={5} {...text("message")} />
+      </div>
+      <div className={styles.wide}>
+        <CheckboxInput htmlName="consent" label="I agree that my details may be used to reply to this enquiry." value={values.consent === "yes"} onChange={(on: boolean) => change("consent", on ? "yes" : "")} />
+        {errors.consent && <p role="alert" className={styles.error}>{errors.consent}</p>}
+        <Link className={styles.privacy} href="/privacy">Read the privacy policy</Link>
       </div>
       <div className={styles.wide}>
         <Button

@@ -35,7 +35,7 @@ const schema = [
     email: contact.email,
     foundingDate: String(company.founded),
     parentOrganization: { "@type": "Organization", name: "Easa Husain Al-Yousifi & Sons" },
-    address: { "@type": "PostalAddress", streetAddress: "Shuwaikh Industrial Area, near ROC roundabout", addressCountry: "KW" },
+    address: { "@type": "PostalAddress", streetAddress: "Shuwaikh, Block C, Street 30, Sweet Land Chocolate Factory, 1st Floor", addressLocality: "Shuwaikh", addressCountry: "KW" },
     areaServed: { "@type": "Country", name: "Kuwait" },
     description: "Design, supply and installation of racking and shelving systems in Kuwait.",
   },
@@ -192,7 +192,7 @@ export default function Home() {
             <Arrow />
           </Link>
         </header>
-        <ProjectReel items={projects.slice(0, projectPhotos.length).map((p, i) => ({ work: p.work, client: p.client, photo: projectPhotos[i] }))} />
+        <ProjectReel items={projects.slice(0, projectPhotos.length).map((p, i) => ({ work: p.work, client: p.client, photo: projectPhotos[i], slug: p.slug }))} />
         <Link className={`${h.viewAll} ${h.viewAllBelow}`} href="/projects">
           All projects
           <Arrow />

@@ -61,7 +61,7 @@
       },
       {
         "source": "/about/certificates",
-        "destination": "/about#certificates",
+        "destination": "/certificates",
         "type": 301
       }
     ]

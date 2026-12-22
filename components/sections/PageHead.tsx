@@ -1,34 +1,37 @@
 import Image from "next/image";
 import Link from "next/link";
-import { HairlineFigure, type FigureName } from "../figures/HairlineFigure";
-import styles from "./site.module.css";
+import { siteUrl } from "../../content/site";
+import { heroFor } from "../../lib/photos";
+import { Motion } from "../home/Motion";
+import { JsonLd } from "../seo/JsonLd";
+import c from "../inner/inner.module.css";
 
-type Props = { title: string; intro?: string; trail?: [string, string][]; figure?: FigureName; photo?: string };
+type Props = { title: string; intro?: string; trail?: [string, string][]; photo?: string; children?: React.ReactNode };
 
-/* Company pages open on a photograph, product and enquiry pages on a drawing. */
-export function PageHead({ title, intro, trail, figure, photo }: Props) {
+/* The opening banner of every inner page: photograph, breadcrumbs, the H1 and any buttons. */
+export function PageHead({ title, intro, trail = [], photo, children }: Props) {
+  const crumbs: [string, string][] = [["Home", "/"], ...trail];
+  const picture = photo ?? heroFor(crumbs[crumbs.length - 1][1]);
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: crumbs.map(([name, href], i) => ({ "@type": "ListItem", position: i + 1, name, item: `${siteUrl}${href === "/" ? "" : href}` })),
+  };
   return (
-    <div className={`${styles.section} ${styles.head} ${photo ? styles.onPhoto : styles.hero}`}>
-      {photo && <Image src={photo} alt="" fill priority sizes="100vw" />}
-      <div className={figure ? styles.headSplit : styles.headText}>
-        <div>
-          {trail && (
-            <nav aria-label="Breadcrumb">
-              <p className={styles.crumbs}>
-                {trail.map(([label, href]) => (
-                  <span key={href}>
-                    <Link href={href}>{label}</Link> /{" "}
-                  </span>
-                ))}
-                {title}
-              </p>
-            </nav>
-          )}
-          <h1>{title}</h1>
-          {intro && <p className={styles.intro}>{intro}</p>}
-        </div>
-        {figure && <HairlineFigure name={figure} />}
-      </div>
+    <div className={c.hero}>
+      <Motion />
+      <JsonLd data={[data]} />
+      <Image src={picture} alt="" fill priority sizes="100vw" />
+      <nav aria-label="Breadcrumb" className={c.crumbs}>
+        <ol>
+          {crumbs.map(([name, href], i) => (
+            <li key={href}>{i === crumbs.length - 1 && i > 0 ? <span aria-current="page">{name}</span> : <Link href={href}>{name}</Link>}</li>
+          ))}
+        </ol>
+      </nav>
+      <h1>{title}</h1>
+      {intro && <p className={c.intro}>{intro}</p>}
+      {children && <div className={c.heroActions}>{children}</div>}
     </div>
   );
 }

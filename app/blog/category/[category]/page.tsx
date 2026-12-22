@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BlogChips } from "../../../../components/blog/BlogChips";
-import { PostList } from "../../../../components/blog/PostList";
+import { Cards, Cta, Section } from "../../../../components/inner/Blocks";
 import { PageHead } from "../../../../components/sections/PageHead";
-import styles from "../../../../components/sections/site.module.css";
 import blog from "../../../../components/blog/blog.module.css";
 import { categories, posts } from "../../../../content/blog";
 
@@ -26,13 +25,14 @@ export default async function Page({ params }: PageProps<"/blog/category/[catego
 
   return (
     <>
-      <PageHead photo="/images/photos/site-walk.webp" title={found.name} intro="Blog articles in this category." trail={[["Blog", "/blog"]]} />
-      <section className={styles.section}>
+      <PageHead title={`${found.name} articles`} intro="Guides in this category." trail={[["Insights", "/blog"], [found.name, `/blog/category/${found.slug}`]]} />
+      <Section tone="soft">
         <div className={blog.wrap}>
           <BlogChips current={found.slug} />
-          <PostList posts={posts.filter((p) => p.category === found.name)} />
+          <Cards items={posts.filter((p) => p.category === found.name).map((p) => ({ href: `/blog/${p.slug}`, name: p.title, text: p.summary, photo: p.cover, alt: p.coverAlt, tag: p.category }))} />
         </div>
-      </section>
+      </Section>
+      <Cta title="Get advice on your storage project" />
     </>
   );
 }

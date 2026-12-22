@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { JsonLd } from "../../../components/seo/JsonLd";
 import { ArticleBody } from "../../../components/blog/ArticleBody";
-import { PostCard } from "../../../components/blog/PostCard";
+import { Cards, Cta, Section } from "../../../components/inner/Blocks";
 import { PageHead } from "../../../components/sections/PageHead";
-import { QuoteBand } from "../../../components/sections/QuoteBand";
-import styles from "../../../components/sections/site.module.css";
+import h from "../../../app/home.module.css";
 import blog from "../../../components/blog/blog.module.css";
-import { formatDate, posts, slugify } from "../../../content/blog";
+import { formatDate, posts, slugify, type Block } from "../../../content/blog";
+import { allProducts } from "../../../content/products";
 import { siteUrl } from "../../../content/site";
 
 export const dynamicParams = false;
@@ -35,13 +36,24 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
   };
 }
 
+// Which products an article's readers are most likely to want next.
+const related: Record<string, string[]> = { Products: ["heavy-duty", "mobile-shelving"], Design: ["heavy-duty", "mezzanine"], Services: ["heavy-duty", "cantilever"] };
+
+const words = (body: Block[]) => body.flatMap((b) => ("items" in b ? b.items : [b.text])).join(" ").split(/\s+/).length;
+
 export default async function Page({ params }: PageProps<"/blog/[slug]">) {
   const { slug } = await params;
   const post = posts.find((p) => p.slug === slug);
   if (!post) notFound();
 
-  // More to read: the same category first, then the rest.
-  const related = [...posts.filter((p) => p !== post && p.category === post.category), ...posts.filter((p) => p !== post && p.category !== post.category)].slice(0, 3);
+  const headings = post.body.filter((b) => b.type === "h2").map((b) => ("text" in b ? b.text : ""));
+  const links = headings.map((x) => <a key={x} href={`#${slugify(x)}`}>{x}</a>);
+  const url = `${siteUrl}/blog/${post.slug}`;
+  const shares = [
+    ["WhatsApp", `https://wa.me/?text=${encodeURIComponent(`${post.title} ${url}`)}`],
+    ["LinkedIn", `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`],
+    ["Facebook", `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`],
+  ];
 
   // What search engines read about the article. Only what the post really has.
   const data = {
@@ -50,7 +62,7 @@ export default async function Page({ params }: PageProps<"/blog/[slug]">) {
     headline: post.title,
     description: post.seoDescription ?? post.summary,
     image: `${siteUrl}${post.cover}`,
-    mainEntityOfPage: `${siteUrl}/blog/${post.slug}`,
+    mainEntityOfPage: url,
     ...(post.date && { datePublished: post.date }),
     ...(post.author && { author: { "@type": "Person", name: post.author } }),
     publisher: { "@type": "Organization", name: "Al-Yousifi General Trading & Contracting Co." },
@@ -58,31 +70,44 @@ export default async function Page({ params }: PageProps<"/blog/[slug]">) {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />
-      <PageHead photo="/images/photos/site-walk.webp" title={post.title} trail={[["Blog", "/blog"]]} />
-      <section className={styles.section}>
-        <article className={blog.article}>
-          <p className={blog.articleMeta}>
-            <Link className={blog.tag} href={`/blog/category/${slugify(post.category)}`}>{post.category}</Link>
-            {post.date && <time dateTime={post.date}>{formatDate(post.date)}</time>}
-            {post.author && <span>By {post.author}</span>}
-          </p>
-          <div className={blog.articleCover}>
-            <Image src={post.cover} alt={post.coverAlt} fill priority sizes="(max-width: 800px) 100vw, 760px" />
-          </div>
-          <ArticleBody blocks={post.body} />
-          <Link className={blog.back} href="/blog">All articles</Link>
-        </article>
-        {related.length > 0 && (
-          <aside className={`${blog.wrap} ${blog.related}`} aria-label="More articles">
-            <h2>More to read</h2>
-            <ul className={blog.cards}>
-              {related.map((p) => <PostCard key={p.slug} post={p} />)}
-            </ul>
+      <JsonLd data={data} />
+      <PageHead title={post.title} trail={[["Insights", "/blog"], [post.title, `/blog/${post.slug}`]]} />
+      <section className={h.section}>
+        <div className={blog.reading}>
+          <article className={blog.article}>
+            <p className={blog.articleMeta}>
+              <Link className={blog.tag} href={`/blog/category/${slugify(post.category)}`}>{post.category}</Link>
+              <span>{Math.max(1, Math.round(words(post.body) / 200))} min read</span>
+              {post.date && <time dateTime={post.date}>{formatDate(post.date)}</time>}
+              {post.author && <span>By {post.author}</span>}
+            </p>
+            <div className={blog.articleCover}>
+              <Image src={post.cover} alt={post.coverAlt} fill priority sizes="(max-width: 900px) 100vw, 780px" />
+            </div>
+            <ArticleBody blocks={post.body} />
+            <Link className={blog.back} href="/blog">All articles</Link>
+          </article>
+          <aside className={blog.contents}>
+            {/* Open beside the article on wide screens, closed until asked for on a phone. */}
+            <div className={blog.wide}>
+              <strong>In this article</strong>
+              <nav aria-label="Contents">{links}</nav>
+            </div>
+            <details className={blog.narrow}>
+              <summary>In this article</summary>
+              <nav aria-label="Contents">{links}</nav>
+            </details>
+            <div className={blog.share}>
+              Share
+              {shares.map(([name, href]) => <a key={name} href={href} target="_blank" rel="noopener noreferrer">{name}</a>)}
+            </div>
           </aside>
-        )}
+        </div>
       </section>
-      <QuoteBand />
+      <Section title="Related products" tone="soft" link={["All products", "/products"]}>
+        <Cards columns={2} items={(related[post.category] ?? related.Products).map((id) => allProducts.find((p) => p.slug === id)!).map((p) => ({ href: `/products/${p.group.slug}/${p.slug}`, name: p.name, text: p.detail.summary, photo: p.photos[0], alt: p.name }))} />
+      </Section>
+      <Cta title="Speak to us about your storage" />
     </>
   );
 }

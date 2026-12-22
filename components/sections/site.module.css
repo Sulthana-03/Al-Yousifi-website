@@ -495,13 +495,13 @@
 
 @media (min-width: 901px) { .first { order: -1; } }
 
-.section .certificates { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--spacing-4); margin-top: var(--spacing-6); }
+.certificates { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--spacing-4); margin: var(--spacing-6) 0 0; padding: 0; list-style: none; }
 .certificates button { display: block; width: 100%; padding: var(--spacing-2); border: 2px solid var(--color-border); background: var(--color-background-surface); cursor: zoom-in; transition: border-color 200ms; }
 .certificates button:hover { border-color: var(--color-accent); }
 .certificates button:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }
 .certificates img { display: block; width: 100%; height: auto; }
 #certificates { scroll-margin-top: 90px; }
-@media (max-width: 900px) { .section .certificates { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 900px) { .certificates { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* Longer paragraphs are justified on wide screens; narrow columns stay ragged. */
 @media (min-width: 901px) {

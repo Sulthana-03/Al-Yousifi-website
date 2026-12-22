@@ -21,12 +21,13 @@ Pushing to `main` deploys by itself (see `.github/workflows`).
 | `app/` | The pages (one folder per address), page-wide styles, `sitemap.ts`, `robots.ts` |
 | `components/home/` | Home page parts (industries list, project gallery, FAQ, product tabs, scroll motion) |
 | `components/layout/` | Header, top strip, menus, footer, WhatsApp and back-to-top buttons |
-| `components/sections/` | Parts shared by the inner pages (page heading, certificates, product gallery, quote band) |
-| `components/blog/` | Blog list, cards and article body |
+| `components/sections/` | Parts shared by the inner pages (page banner, certificates, product gallery) |
+| `components/inner/` | Building blocks of every inner page (sections, cards, filters, questions, closing banner) |
+| `components/blog/` | Category links and article body |
 | `components/forms/` | Enquiry form (the backend is connected later, see `docs/forms.md`) |
 | `components/figures/` | Animated line drawings, generated from `figures-src/` by `scripts/build-figures.mjs` |
 | `components/seo/` | JSON-LD (facts for search engines) |
-| `content/` | All words and facts: `site.ts` (contact, clients, projects), `products.ts`, `industries.ts`, `faq.ts`, `blog.ts` |
+| `content/` | All words and facts: `site.ts` (contact, clients, projects), `products.ts`, `industries.ts`, `services.ts`, `categories.ts`, `faq.ts`, `blog.ts` |
 | `lib/` | `seo.ts` (page titles and share cards), `enquiry.ts` (form handling) |
 | `theme/` | The colour theme (logo gold and grey only) |
 | `public/images/` | Every picture, all in `.webp`: `brand`, `photos`, `products`, `clients`, `certificates`, `home` |
