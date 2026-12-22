@@ -31,8 +31,8 @@ export function Motion() {
           seen.unobserve(el);
         }
       },
-      // Starts once the element has come well up the screen, not as its edge peeks in.
-      { rootMargin: "0px 0px -15% 0px" },
+      // Starts as soon as the element is on the screen, so the area under the opening banner is never left looking empty.
+      { rootMargin: "0px" },
     );
 
     const waiting: HTMLElement[] = [];
