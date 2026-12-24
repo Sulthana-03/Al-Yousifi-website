@@ -136,13 +136,14 @@ const icons = {
 export type WhyIcon = keyof typeof icons;
 
 /* Reasons to choose us, each with a gold icon. */
-export function Why({ items }: { items: (readonly [WhyIcon, string, string, string?])[] }) {
+export function Why({ items }: { items: (readonly [WhyIcon, string, string, string?, string?])[] }) {
   return (
     <ul className={c.why}>
-      {items.map(([icon, name, text, photo], i) => (
+      {items.map(([icon, name, text, photo, label], i) => (
         <li key={name} data-anim="up" className={photo ? c.withPhoto : undefined} style={{ "--i": i } as React.CSSProperties}>
           {photo && <span className={c.whyPhoto}><Image src={photo} alt="" fill sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 300px" /></span>}
           <span className={c.icon} aria-hidden="true"><svg viewBox="0 0 24 24"><path d={icons[icon]} /></svg></span>
+          {label && <span className={c.whyLabel}>{label}</span>}
           <h3>{name}</h3>
           <p>{text}</p>
         </li>

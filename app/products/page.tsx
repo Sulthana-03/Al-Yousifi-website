@@ -15,6 +15,7 @@ const familyPhoto: Record<string, string> = {
 };
 
 export default function Page() {
+  const popular = ["medium-duty", "mezzanine", "mobile-shelving"].map((slug) => allProducts.find((p) => p.slug === slug)!);
   return (
     <>
       <PageHead title="Warehouse racking and shelving systems in Kuwait" trail={[["Products", "/products"]]} intro="Four product families, from hand-picked shelving to racking for forklifts." />
@@ -28,6 +29,9 @@ export default function Page() {
           filters={groups.map((g) => g.name)}
           items={allProducts.map((p) => ({ href: `/products/${p.group.slug}/${p.slug}`, name: p.name, text: p.detail.summary, photo: p.photos[0], alt: p.name, group: p.group.name }))}
         />
+      </Section>
+      <Section title="Popular products">
+        <Cards items={popular.map((p) => ({ href: `/products/${p.group.slug}/${p.slug}`, name: p.name, text: p.detail.summary, photo: p.photos[0], alt: p.name }))} />
       </Section>
       <Cta title="Not sure which system fits your space?" text="Tell us what you store and we will suggest one." />
     </>

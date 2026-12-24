@@ -2,7 +2,7 @@
    clicking a link to it does nothing, and typing its address sends the visitor to the home page.
    To show a page again, add its address here: a plain path such as "/contact", or a pattern where * stands for one part,
    such as "/blog/*". */
-export const livePages = ["/", "/about", "/products", "/products/*"];
+export const livePages = ["/", "/about", "/products", "/products/*", "/products/*/*"];
 
 const matches = (pattern: string, path: string) => {
   const p = pattern.split("/");

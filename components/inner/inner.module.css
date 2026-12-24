@@ -485,3 +485,66 @@ a.card:is(:hover, :focus-visible) { box-shadow: 0 22px 44px rgb(0 0 0 / 0.28); }
 .tabText.tabText p { font-size: 1.0625rem; }
 .tabText.tabText .useLink { margin-top: var(--spacing-1); }
 .tabText.tabText h3 { font-size: clamp(1.625rem, 2.1vw, 1.875rem); }
+
+/* Product page: space between the key points and the buttons. */
+.ticks + .actions { margin-top: var(--spacing-8); }
+.grey:global(.astryx-button) { background-color: color-mix(in srgb, var(--brand-grey) 82%, #000000); }
+.grey:global(.astryx-button), .grey:global(.astryx-button) span { color: #ffffff; }
+.grey:global(.astryx-button):is(:hover, :focus-visible) { background-color: color-mix(in srgb, var(--brand-grey) 62%, #000000); }
+
+/* Product specifications: four tiles that rise in one after another. */
+.specs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--spacing-5); margin: 0; }
+.specs > div { position: relative; display: flex; flex-direction: column; gap: var(--spacing-2); padding: var(--spacing-6); overflow: hidden; border: 1px solid var(--color-border); border-radius: 22px; background: var(--color-background-surface); transition: transform 300ms ease, box-shadow 300ms ease, border-color 300ms ease; }
+.specs > div::after { content: ""; position: absolute; inset: auto 0 0 0; height: 4px; background: var(--color-accent); transform: scaleX(0); transform-origin: left; transition: transform 450ms cubic-bezier(0.16, 1, 0.3, 1); }
+.specs > div:hover { transform: translateY(-6px); border-color: color-mix(in srgb, var(--color-accent) 55%, #ffffff); box-shadow: 0 18px 38px rgb(0 0 0 / 0.1); }
+.specs > div:hover::after { transform: scaleX(1); }
+.specIcon { display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: var(--spacing-3); border-radius: 16px; background: color-mix(in srgb, var(--color-accent) 14%, #ffffff); color: var(--color-accent); transition: background-color 300ms ease, color 300ms ease, transform 300ms ease; }
+.specs > div:hover .specIcon { background: var(--color-accent); color: #ffffff; transform: rotate(-6deg) scale(1.06); }
+.specs dt { color: var(--color-text-secondary); font-size: 0.875rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+.specs dd { margin: 0; color: var(--color-text-primary); font-family: var(--font-family-heading); font-size: 1.3125rem; font-weight: 500; line-height: 1.3; text-wrap: balance; }
+@media (max-width: 1100px) { .specs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .specs { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-4); } .specs > div { padding: var(--spacing-5); } }
+@media (prefers-reduced-motion: reduce) { .specs > div, .specs > div:hover, .specIcon { transition: none; transform: none; } }
+
+/* Product pages: where it is used, as one card for each industry. */
+.useCards { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: var(--spacing-6); margin: 0; padding: 0; list-style: none; }
+.useCards > li { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-3); padding: var(--spacing-8); overflow: hidden; border: 1px solid var(--color-border); border-radius: 24px; background: color-mix(in srgb, var(--brand-grey) 9%, #ffffff); transition: transform 300ms ease, box-shadow 300ms ease, border-color 300ms ease; }
+.useCards > li::after { content: ""; position: absolute; inset: auto 0 0 0; height: 4px; background: var(--color-accent); transform: scaleX(0); transform-origin: left; transition: transform 450ms cubic-bezier(0.16, 1, 0.3, 1); }
+.useCards > li:hover { transform: translateY(-6px); border-color: color-mix(in srgb, var(--color-accent) 55%, #ffffff); box-shadow: 0 18px 38px rgb(0 0 0 / 0.1); }
+.useCards > li:hover::after { transform: scaleX(1); }
+.useIcon { display: grid; place-items: center; width: 64px; height: 64px; margin-bottom: var(--spacing-3); border-radius: 18px; background: var(--color-accent); color: #ffffff; transition: transform 300ms ease; }
+.useCards > li:hover .useIcon { transform: rotate(-6deg) scale(1.06); }
+.useCards h3 { margin: 0; font-family: var(--font-family-heading); font-size: 1.5rem; font-weight: 600; line-height: 1.2; }
+.useCards p { margin: 0; font-size: 1.0625rem; line-height: 1.65; }
+.useCards .useLink { margin-top: auto; padding-top: var(--spacing-3); }
+@media (max-width: 900px) { .useCards { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-4); } .useCards > li { padding: var(--spacing-6); } }
+@media (prefers-reduced-motion: reduce) { .useCards > li, .useCards > li:hover, .useIcon { transition: none; transform: none; } }
+
+/* Our journey: space between the heading bar and the timeline */
+ol.timeline.timeline { padding-top: var(--spacing-8); }
+
+/* Why choose: small topic label above each heading */
+.why .whyLabel { display: block; margin: 0 var(--spacing-6) var(--spacing-2); color: var(--color-accent); font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; line-height: 1.2; }
+.why li:not(.withPhoto) .whyLabel { margin-inline: 0; }
+
+/* Where it is used: same card style as the "Why choose" cards (white card, thin border, round gold icon) */
+.useCards > li { border-radius: 22px; background: var(--color-background-surface); box-shadow: 0 6px 20px rgb(0 0 0 / 0.05); }
+.useCards > li:hover { border-color: var(--color-accent); box-shadow: 0 18px 36px rgb(0 0 0 / 0.1); }
+.useCards .useIcon { width: 60px; height: 60px; border-radius: 50%; }
+
+/* Where it is used: same dark photo background as the About page mission card; the photo only gives texture */
+.useCards > li { isolation: isolate; min-height: 0; justify-content: flex-start; border-color: transparent; background: color-mix(in srgb, var(--brand-grey) 22%, #000000); }
+.useCards > li::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(24 26 27 / 0.95), rgb(24 26 27 / 0.7)); }
+.useCards > li::after { inset: 0 auto 0 0; width: 6px; height: auto; background: var(--color-accent); transform: none; z-index: 1; }
+.useCards > li:hover::after { transform: none; }
+.useCards .useBg { z-index: -2; object-fit: cover; transition: transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+.useCards > li:hover .useBg { transform: scale(1.06); }
+.useCards .useIcon { margin-bottom: var(--spacing-3); }
+.useCards h3 { color: #ffffff; }
+.useCards p { color: rgb(255 255 255 / 0.85); }
+.useCards .useLink { color: #ffffff; }
+
+/* Specifications: gold top line, round gold icon, and the key figure shown large */
+.specs > div { border-top: 4px solid var(--color-accent); }
+.specs .specIcon { width: 56px; height: 56px; border-radius: 50%; background: var(--color-accent); color: #ffffff; }
+.specs > div:hover .specIcon { background: var(--color-accent); transform: scale(1.08); }

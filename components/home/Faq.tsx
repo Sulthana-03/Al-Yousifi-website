@@ -1,13 +1,14 @@
 import { Button } from "@astryxdesign/core/Button";
 import { faqs } from "../../content/faq";
 import h from "../../app/home.module.css";
+import { HoverOpen } from "./HoverOpen";
 
 /* Questions open one by one with plain details/summary, so they work without script and read fully to search engines.
    Beside the list sits a short note for anyone whose question is not here. */
 export function Faq({ items = faqs, askLink = false }: { items?: { q: string; a: string }[]; askLink?: boolean }) {
   return (
     <section className={h.faqLayout} aria-label="Frequently asked questions">
-      <ol className={h.faq}>
+      <ol className={h.faq} data-hover-open={askLink ? "" : undefined}>
         {items.map((item, i) => (
           <li key={item.q}>
             <details name="faq" open={i === 0}>
@@ -23,6 +24,7 @@ export function Faq({ items = faqs, askLink = false }: { items?: { q: string; a:
           </li>
         ))}
       </ol>
+      {askLink && <HoverOpen />}
       <aside className={h.faqAside}>
         <h3>Still have a question?</h3>
         <p>Send us the size of your space and what you store, and we will come back with a proposal.</p>

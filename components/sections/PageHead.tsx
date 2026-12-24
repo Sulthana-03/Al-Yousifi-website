@@ -8,7 +8,8 @@ import c from "../inner/inner.module.css";
 
 type Props = { title: string; intro?: string; trail?: [string, string][]; photo?: string; children?: React.ReactNode };
 
-/* The opening banner of every inner page: photograph, breadcrumbs, the H1 and any buttons. */
+/* The opening banner of every inner page: photograph, breadcrumbs, the H1 and any buttons.
+   A new line in the title (\n) starts a new line in the heading. */
 export function PageHead({ title, intro, trail = [], photo, children }: Props) {
   const crumbs: [string, string][] = [["Home", "/"], ...trail];
   const picture = photo ?? heroFor(crumbs[crumbs.length - 1][1]);
@@ -29,7 +30,7 @@ export function PageHead({ title, intro, trail = [], photo, children }: Props) {
           ))}
         </ol>
       </nav>
-      <h1>{title}</h1>
+      <h1>{title.split("\n").map((line, i) => (i ? <span key={i}> <br />{line}</span> : line))}</h1>
       {intro && <p className={c.intro}>{intro}</p>}
       {children && <div className={c.heroActions}>{children}</div>}
     </div>

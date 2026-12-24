@@ -71,10 +71,10 @@ export default function Page() {
 
       <Section title="Why choose Al-Yousifi" link={["Our services", "/services"]}>
         <Why items={[
-          ["time", "Over 40 years in Kuwait", "In business since 1984, with work for government bodies, retailers and hospitals.", "/images/home/news-1.webp"],
-          ["plan", "Planned to fit your space", "We measure on site and plan the layout by computer, so the system suits your building.", "/images/photos/drawing-table.webp"],
-          ["stock", "Ready from stock", "A full range of products, much of it available from stock, at competitive prices.", "/images/photos/stocked-aisle.webp"],
-          ["shield", "Certified manufacturer", "Our systems are made by Rosss S.p.A. of Italy, which holds ISO and other certificates.", "/images/photos/shelf-detail.webp"],
+          ["time", "Over 40 years in Kuwait", "In business since 1984, with storage work for government bodies, retailers and hospitals.", "/images/home/news-1.webp", "Experience"],
+          ["plan", "Planned to fit your space", "We measure your site and plan the layout by computer, so the system fits your space.", "/images/photos/drawing-table.webp", "Engineering"],
+          ["stock", "Ready from stock", "A full range of racking and shelving, much of it available from stock, at competitive prices.", "/images/photos/stocked-aisle.webp", "Availability"],
+          ["shield", "Certified manufacturer", "Our systems come from Rosss S.p.A. of Italy, which holds ISO and other certificates.", "/images/photos/shelf-detail.webp", "Quality"],
         ]} />
       </Section>
 

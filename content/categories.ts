@@ -13,18 +13,18 @@ export const categories: Record<string, { title: string; heading: string; intro:
     ],
   },
   "pallet-racking": {
-    title: "Warehouse pallet racking systems in Kuwait",
+    title: "Pallet racking in Kuwait",
     heading: "Dense storage built for forklifts",
     intro: "Pallet racking stacks palletised goods up the height of your warehouse. The right type depends on how many product lines you hold and how quickly you need each pallet.",
     applications: [["Warehousing", "Distribution and storage", "warehousing-logistics", "Pallets are stored in tall bays, with aisles planned around your forklifts. Every layer is reached directly, or deeper lanes hold many pallets of one product."], ["Retail", "Bulk stock", "retail-supermarkets", "Supermarkets and retailers hold bulk stock on pallets close to the shop. Racking lifts it off the floor and makes each pallet easy to pick and replace."], ["Public bodies", "Central stores", "government-education", "Ministries, universities and public bodies run central stores for supplies and equipment. Racking organises the hall so items can be counted, found and issued."]],
     faqs: [
-      { q: "Which racking system suits my stock?", a: "Many different products usually call for direct access to every pallet. Many pallets of one product can suit drive-in racking." },
+      { q: "Which racking system suits my stock?", a: "If you store many different products, racking that reaches every pallet suits best. If you store many pallets of one product, drive-in racking can suit better." },
       { q: "Can the layout be customised?", a: "Yes. Heights, depths and aisles are planned around your building and equipment." },
       { q: "What load can it carry?", a: "Load capacity is worked out for your pallets and layout and confirmed in your quotation." },
     ],
   },
   "specialised-structures": {
-    title: "Cantilever racking and mezzanine floors in Kuwait",
+    title: "Specialised structures in Kuwait",
     heading: "For long loads and unused height",
     intro: "Cantilever arms carry pipe, timber and profiles. Mezzanine floors and multi-tier racking add levels inside the building you already have.",
     applications: [["Materials yards", "Pipe, bar and timber", "warehousing-logistics", "Cantilever racking carries pipe, bar and timber on open arms. With no front uprights in the way, long loads are slid in and out by forklift."], ["Warehousing", "An extra floor", "warehousing-logistics", "A mezzanine adds a raised floor over the existing one. The height of the room is used for storage or work space, with no need to move to a bigger building."], ["Stores", "Many small items", "retail-supermarkets", "A raised floor with shelving keeps many small items together in one place. Stock is split by level, so the ground floor stays open for bigger goods."]],
@@ -35,7 +35,7 @@ export const categories: Record<string, { title: string; heading: string; intro:
     ],
   },
   accessories: {
-    title: "Pallets, bins and storage accessories in Kuwait",
+    title: "Accessories and handling in Kuwait",
     heading: "What makes a system work every day",
     intro: "Pallet converters, plastic pallets, bins and galvanized grating help you keep goods protected, sorted and easy to move.",
     applications: [["Warehousing", "Pallets and converters", "warehousing-logistics", "Pallets, converters and bins support the racking. They keep loads stable, let goods stack safely, and make daily handling quicker."], ["Retail", "Sorted stock", "retail-supermarkets", "Bins and dividers sort small stock by type and size. Shelves stay tidy, and counting and picking take less time."], ["Healthcare", "Easy-clean storage", "healthcare", "Bins and steel accessories keep supplies separated and off the floor. Smooth surfaces are wiped down quickly between uses."]],

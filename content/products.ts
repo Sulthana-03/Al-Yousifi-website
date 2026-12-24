@@ -42,7 +42,7 @@ export const groups: Group[] = [
       {
         slug: "bolt-free-shelving",
         name: "Bolt-free shelving",
-        photos: [photo("p2")],
+        photos: ["p2", "bolt-free-2", "bolt-free-3"].map(photo),
         detail: {
           summary:
             "Shelving for goods, tools, documents and binned items, suited to archives and light or medium-weight storage.",
@@ -64,7 +64,7 @@ export const groups: Group[] = [
         photos: [photo("p6")],
         detail: {
           summary: "High-density shelving on moving bases, so fixed aisles are no longer needed.",
-          points: ["For files, books and archive boxes", "For office supplies and industrial items"],
+          points: ["Up to 200% more storage in the same space", "Or the same storage in less floor space", "For files, books and archive boxes", "For office supplies and industrial items"],
         },
       },
     ],
@@ -80,7 +80,7 @@ export const groups: Group[] = [
       {
         slug: "heavy-duty",
         name: "Heavy-duty pallet racking",
-        photos: [photo("p4")],
+        photos: ["p4", "heavy-duty-2"].map(photo),
         detail: {
           summary:
             "Racking that organises warehouse space for palletised and non-palletised goods, in a range of sizes and load capacities.",
@@ -94,13 +94,13 @@ export const groups: Group[] = [
         detail: {
           draft: true,
           summary: "Racking for loads that are heavier than shelving carries but do not need heavy-duty pallet racking.",
-          points: ["Loaded by hand or with light handling equipment","Levels set to suit what you store"],
+          points: ["Direct access to every item stored","Full use of vertical space","Less damage to stored goods","Levels set to suit what you store"],
         },
       },
       {
         slug: "drive-in",
         name: "Drive-in racking",
-        photos: [photo("p7")],
+        photos: ["p7", "drive-in-2", "drive-in-3", "drive-in-4"].map(photo),
         detail: {
           summary:
             "Forklifts drive into the bay, giving continuous high-density storage without dividing aisles. Suited to temperature-controlled stores.",
@@ -162,7 +162,7 @@ export const groups: Group[] = [
     slug: "accessories",
     figure: "bins",
     name: "Accessories and handling",
-    text: "What goes on and around the racks.",
+    text: "For pallets, bins and decking in warehouses and stores.",
     photo: photo("p3"),
     alt: "Bins on wide shelving",
     products: [

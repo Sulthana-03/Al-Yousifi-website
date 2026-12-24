@@ -22,12 +22,18 @@ const splitFallback: Record<string, string> = {
   "pallet-racking": "/images/photos/warehouse-aisle.webp",
 };
 
-// One picture for each "Where it is used" card, chosen so none repeats on the page.
+// One picture for each "Where it is used" tab: the kind of rack or shelf from this category that suits that sector.
+const ph = (f: string) => `/images/photos/${f}.webp`;
+const pr = (f: string) => `/images/products/${f}.webp`;
 const usePhotos: Record<string, string[]> = {
-  "shelving-systems": ["shelving-hall", "stocked-aisle", "shelf-detail"].map((f) => `/images/photos/${f}.webp`),
-  "pallet-racking": ["warehouse-floor", "stocked-aisle", "shelving-hall"].map((f) => `/images/photos/${f}.webp`),
-  "specialised-structures": ["forklift-aisle", "warehouse-floor", "/images/home/project-3.webp"].map((f) => (f.startsWith("/") ? f : `/images/photos/${f}.webp`)),
-  accessories: ["warehouse-floor", "stocked-aisle", "shelf-detail"].map((f) => `/images/photos/${f}.webp`),
+  // Archives: mobile shelving with archive boxes; Retail: stock-room shelving with cartons; Healthcare: records on open shelves.
+  "shelving-systems": ["/images/home/project-5.webp", pr("p8"), "/images/home/project-6.webp"],
+  // Warehousing: long runs of pallet racking; Retail: cartons on pallet racking; Public bodies: a central store aisle.
+  "pallet-racking": [ph("racking-run"), ph("stocked-aisle"), ph("site-walk")],
+  // Materials yards: cantilever arms; An extra floor: mezzanine; Stores: tiered shelving.
+  "specialised-structures": [pr("p5"), pr("mezzanine"), ph("shelving-hall")],
+  // Warehousing: pallet converters; Retail: bins on racking; Healthcare: stacked plastic bins.
+  accessories: [pr("pallet-converter"), pr("p3"), pr("plastic-bin")],
 };
 
 export default async function Page({ params }: PageProps<"/products/[group]">) {
@@ -38,7 +44,7 @@ export default async function Page({ params }: PageProps<"/products/[group]">) {
 
   return (
     <>
-      <PageHead title={info.title} intro={group.text} trail={[["Products", "/products"], [group.name, `/products/${slug}`]]}>
+      <PageHead title={info.title.replace(" in Kuwait", "\nin Kuwait")} intro={group.text} trail={[["Products", "/products"], [group.name, `/products/${slug}`]]}>
         <Button label="Request a quote" variant="primary" size="lg" href="/request-a-quote" />
       </PageHead>
       <Split title={info.heading} photo={group.products[0].photos[1] ?? splitFallback[slug] ?? group.photo!} alt={group.alt ?? group.name}>
