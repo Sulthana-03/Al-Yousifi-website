@@ -34,7 +34,7 @@ export function Section({ title, text, link, tone = "white", id, photo, children
 }
 
 /* A framed photograph beside the words. */
-export function Split({ photo, alt, photo2, title, tone = "white", flip, children }: { photo: string; alt: string; photo2?: string; title: string; tone?: Tone; flip?: boolean; children: React.ReactNode }) {
+export function Split({ photo, alt, photo2, title, eyebrow, tone = "white", flip, children }: { eyebrow?: string; photo: string; alt: string; photo2?: string; title: string; tone?: Tone; flip?: boolean; children: React.ReactNode }) {
   const frame = (
     <div className={h.frame} data-anim={flip ? "right" : "left"}>
       <Image src={photo} alt={alt} fill sizes="(max-width: 900px) 100vw, 560px" />
@@ -48,6 +48,7 @@ export function Split({ photo, alt, photo2, title, tone = "white", flip, childre
   ) : frame;
   const words = (
     <div data-anim={flip ? "left" : "right"}>
+      {eyebrow && <span className={c.eyebrow}>{eyebrow}</span>}
       <h2 className={h.title}>{title}</h2>
       {children}
     </div>

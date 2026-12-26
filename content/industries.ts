@@ -58,8 +58,8 @@ const quoteFaq = { q: "What details are needed for a quote?", a: "What you store
 export const industryDetails: Record<string, IndustryDetail> = {
   "warehousing-logistics": {
     title: "Warehouse and logistics storage solutions in Kuwait",
-    heading: "More pallets, still easy to reach",
-    intro: "A warehouse has to hold as much as it can while forklifts keep moving. We choose racking around your pallets, your handling equipment and how often each line moves.",
+    heading: "Improve warehouse storage and access",
+    intro: "A warehouse needs to store as much as possible, and forklifts still need room to move. We plan the racking around your pallets, your forklifts and the goods you pick most.",
     challenges: [["Space", "Pallet racking and mezzanine floors use the height you already pay for."], ["Access", "Aisles and levels are planned for the way you pick and move."], ["Change", "Systems can be extended or rearranged as your stock changes."]],
     products: ["heavy-duty", "drive-in", "mezzanine"],
     project: "kgl-mina-abdulla-warehouse",
@@ -68,8 +68,8 @@ export const industryDetails: Record<string, IndustryDetail> = {
   },
   "retail-supermarkets": {
     title: "Retail stockroom shelving and racking in Kuwait",
-    heading: "Back rooms that keep the shop floor full",
-    intro: "Stock rooms and basements are often small and busy. Shelving and racking sized to the room keeps goods visible and quick to find.",
+    heading: "Make the most of your stock room",
+    intro: "Stock rooms are often small and busy. We choose shelves and racking that fit your room, so staff can see and find goods quickly.",
     challenges: [["Tight rooms", "Sizes are chosen to fit basements and back-of-store spaces."], ["Many lines", "Adjustable levels keep different products separate."], ["Fast picking", "Staff reach goods by hand without moving others."]],
     products: ["bolted-shelving", "twin-bay", "plastic-bins"],
     project: "azadea-pull-bear-basement",
@@ -78,8 +78,8 @@ export const industryDetails: Record<string, IndustryDetail> = {
   },
   healthcare: {
     title: "Hospital storage and archive shelving in Kuwait",
-    heading: "Records and supplies kept in order",
-    intro: "Hospitals store records and supplies that must be found without delay. Shelving and mobile shelving keep them organised in limited space.",
+    heading: "Keep hospital records and supplies in order",
+    intro: "Hospitals must find records and supplies quickly. Our shelving and mobile shelving keep them in order, even in a small room.",
     challenges: [["Limited space", "Mobile shelving removes fixed aisles."], ["Order", "Clear shelves and bins keep items where staff expect them."], ["Cleaning", "Plastic bins and pallets are easy to clean."]],
     products: ["mobile-shelving", "bolt-free-shelving", "plastic-bins"],
     project: "international-hospital-archival-storage-room",
@@ -88,8 +88,8 @@ export const industryDetails: Record<string, IndustryDetail> = {
   },
   "archives-records": {
     title: "Archive and records shelving in Kuwait",
-    heading: "Files you can find again",
-    intro: "Archives grow every year. Bolted and mobile shelving hold files, books and boxes densely while keeping every one reachable.",
+    heading: "Store more files and still find each one",
+    intro: "Archives grow every year. Our bolted and mobile shelving store many files, books and boxes in a small space, and you can still reach each one.",
     challenges: [["Growth", "Shelving can be added as the archive grows."], ["Density", "Mobile bases open one aisle only where it is needed."], ["Retrieval", "Consistent levels make boxes easy to label and find."]],
     products: ["mobile-shelving", "bolted-shelving", "bolt-free-shelving"],
     project: "sultan-record-management-ahmadiah-project",
@@ -98,10 +98,11 @@ export const industryDetails: Record<string, IndustryDetail> = {
   },
   "government-education": {
     title: "Storage systems for government and education in Kuwait",
-    heading: "From a single room to a full hall",
-    intro: "Ministries, public bodies and universities store documents, equipment and supplies. We have experience of government tendering in Kuwait since the company's early years.",
+    heading: "Storage for government and education",
+    intro: "Ministries, public bodies and universities store documents, equipment and supplies. We have worked on government tenders in Kuwait since the early years of the company.",
     challenges: [["Mixed contents", "Shelving, racking and bins can be combined."], ["Procurement", "We are used to preparing government tenders."], ["Long service", "Systems can be moved or extended later."]],
     products: ["bolted-shelving", "mobile-shelving", "medium-duty"],
+    project: "kharafi-national-sulaibiya-project", // PLACEHOLDER for layout only: not a government project. The team must replace it with a real government or education project.
     faqs: [{ q: "Do you respond to tenders?", a: "The company has worked in government tendering since its early years. Send us the tender details." }, quoteFaq],
     cta: "Discuss your requirement",
   },
